@@ -15,7 +15,7 @@
 {Let $S_\lambda$ multiply squared masses by a finite factor $\lambda\ge1$ and restore the degree-two normalization. For the precise moment problem \cite{noteAtlas}, the paper proves the strict inclusion}
 \begin{equation*}
   \boxed{\displaystyle
-  \mathcal H=\overline{\operatorname{conv}}
+  \mathcal{H}=\overline{\operatorname{conv}}
   \{S_\lambda e:\mu>1,\ 1\le\lambda<\infty,\ e\in E_\mu\}
   \ \subsetneq\ C .}
 \end{equation*}
@@ -27,8 +27,8 @@
 \bi{独立地，利用已有的变形留数族~\cite{noteCHR}，在去除各层标量之前先乘以二次交叉不变量，便可在首层保留孤立自旋二原子。有限插值保证交叉对称性，离散正交多项式递推保证偏波非负。归一化后得到}
 {Independently, for a known family of deformed residues \cite{noteCHR}, multiplying by the quadratic crossing invariant before scalar subtraction leaves an isolated spin-two atom at the first level. Finite interpolation gives crossing and a discrete orthogonal polynomial recurrence gives partial-wave positivity. Normalization yields}
 \begin{equation*}
-   \beta_\mu>\frac{\mu+2}{4\mu+2}>\frac14\quad(\mu>1),
-   \qquad \beta_\mu\ge\frac{360}{719}>\frac12\quad(1<\mu\le2).
+   \beta_\mu>\frac{\mu+2}{4\mu+2}>\frac{1}{4}\quad(\mu>1),
+   \qquad \beta_\mu\ge\frac{360}{719}>\frac{1}{2}\quad(1<\mu\le2).
 \end{equation*}
 \bi{第二个界在整个区间用同一个标记对实现。这些下界不要求该构造取得最优值。}
 {One marked pair supplies the second bound throughout the interval. Neither bound requires that the construction attain the optimum.}
@@ -49,7 +49,7 @@
 \section*{\bi{为何不能通过混合和取极限补回}{Why mixing and taking limits cannot recover the point}}
 
 \bi{前向系数给出非负线性型 $G_{12}$，它的零点把原始谱的质量平方限制到 $\{1,2,3\}$。在这个面上，$B$ 是最轻层总权的 $576$ 倍，$W_{12}$ 是轻层与中间层角矩的线性组合。论文证明，整个目标闭凸包在这个面上都满足 $W_{12}+10^{11}B\ge0$。反例却满足}
-{A nonnegative forward functional $G_{12}$ vanishes precisely on raw spectra confined to squared masses $1,2,3$. On this face $B$ is $576$ times the total light weight and $W_{12}$ combines angular moments of the light and middle levels. The entire proposed hull satisfies $W_{12}+10^{11}B\ge0$ on this face. The counterexample instead has}
+{For a raw spectrum, the nonnegative forward functional $G_{12}$ vanishes exactly when the squared masses lie in $\{1,2,3\}$. On this face $B$ is $576$ times the total light weight and $W_{12}$ combines angular moments of the light and middle levels. The entire proposed hull satisfies $W_{12}+10^{11}B\ge0$ on this face. The counterexample instead has}
 \begin{equation*}
    W_{12}=\frac{-28+4480\varepsilon}{2187N},\qquad B\le\frac{336\varepsilon}{N},
    \qquad W_{12}+10^{11}B<0,
@@ -59,6 +59,9 @@
 
 \bi{\lead{适用范围}已有有限乘积中也出现负双留数~\cite{noteSV}。这里的关键在于保持正谱时可以调小轻端贡献，使之违反整个闭凸包的约束。结论限于形式矩问题，未建立与解析振幅猜想~\cite{noteBEGL} 的等价性，也不涉及完整非线性幺正性或紫外完备性。}
 {\lead{Scope}Negative double residues already occur in finite products \cite{noteSV}. The key is to reduce the light contribution enough to violate the hull constraint while preserving positivity. The result concerns formal moments. It establishes no equivalence with the analytic amplitude conjecture \cite{noteBEGL} and makes no claim about full nonlinear unitarity or ultraviolet completion.}
+
+\bi{\lead{核验范围}Comparator 已接受原合取命题的否证，使用独立导出的解答和默认 Lean 内核，未启用沙箱。严格包含与两项正权界由另一份 Lean 补充证明编译通过。十二阶分离和任意原始表示的无限自旋性质为纸面证明。}
+{\lead{Verification}Comparator accepted the negation of the original conjunction using a separately exported solution and the default Lean kernel without sandboxing. A separate Lean supplement compiled the strict inclusion and both weight bounds. The degree-twelve separation and the necessity of infinite spin in every raw representation are proved on paper.}
 
 \begingroup
 \footnotesize

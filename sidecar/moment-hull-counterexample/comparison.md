@@ -14,8 +14,9 @@ The paper addresses [problem 102][entry], specifically (CH-M-rem), with (F1)–(
 | Earlier two-mass manuscript, 1 November 2026, equations (1)–(7) | `79d253f57801382f00cafb432f64fbcdd1f82468` (unpublished revision) |
 | Three-mass proof, initial combined type and axiom record | `d4b88d5e18fff4218c86fd714b3321246e7b2e77` (proof revision) |
 | Independent weight construction and second scalar term | `6006d55e45d28342c9333787d0daa0af9ddfab9b` and `410b61d50130005b930aa15056cd15d78a9d2a8a` (source revisions) |
+| Accepted refutation and final independently audited supplement | `85018c89ee7e7901812c7023ab605da4616a66f4` and `dfbbdc6986c2abdbcf423a55c85132bacded8a5c` |
 
-The two official text files agree across the two public revisions. The formal question, definitions and toolchain at the fixed statement revision were also compared with `41b69a05b610ec9399c26c761bac8edb16fb6721`. The problem files and definitions for this question were unchanged. The paper does not infer verification from the status of other problems. The [source ledger](lean/source.tsv) and [proof map](mapping.md) describe the version used for review.
+The two official text files agree across the two public revisions. At statement repository revision `7ef5dba19eafb45ca622c236980032d7e76ab6a7`, the registry records verification of the negative statement. Comparing this revision with the fixed input `72201c4` showed a change to the status record only for this problem. The source question, definitions, negative target, toolchain and dependency pins are unchanged. The earlier two-mass proposal in the descriptive record is not a restriction on the mathematical statement. The [source ledger](lean/source.tsv) and [proof map](mapping.md) describe the version used for review.
 
 题卡的基线已经包括低阶矩界、任意固定阶的一致界、逐系数紧性、极限最优点的存在以及 $1<\mu\le3$ 时 $\beta_\mu\ge4/(3\pi^2)$。这些内容用于确定初始问题。本文保留全部极限最优点。没有另选单条最优曲线，也没有用某个有限投影的最优值替代原始上确界。
 

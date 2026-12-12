@@ -65,13 +65,42 @@ The [supplement][supplement] imports the main proof and the construction of a po
 * 任何原始代表在三个质量上都需要无穷多个自旋的论证使用 $G=0$、$W<0$ 和三行线性独立性。这里只排除了有限自旋的原始代表。第 7 节关于标记权有统一正下界的其他选择族的推论，也属于纸面证明。
 * The [arithmetic companion](script/arithmetic.py) checks exact finite identities and examples. It cannot establish a limiting argument, transitive axiom dependency, or acceptance of a theorem. The paper does not claim a value for $\lim_{\mu\to\infty}\beta_\mu$, convergence of optimal vectors or the earlier two-mass extremality result.
 
+## Coefficient table · 系数表
+
+For the explicit example in (26), the separating functional is $\Phi=W_{12}+10^{11}B+L_{12}G_{12}$, with the last coefficient chosen by compactness as in the proof of Theorem 1.2. Below are the coefficients of its three constituent linear forms on the independent coordinates in (1). Each column acts on the entire vector $g$, with $g_{1,0}=1$.
+
+各行的三个数依次是 $g_{m,n}$ 在三个线性型中的系数。取 $s=1,u=x$，把 $[2(1+x+x^2)]^m[-x(1+x)]^n$ 代入 (11)、(15)、(27) 即可复算。这里展示的是十二阶以内的投影。证明符号约束所用的高阶等式没有截断。
+
+| $k$ | $(m,n)$ | $W_{12}$ | $B$ | $G_{12}$ |
+| ---: | ---: | ---: | ---: | ---: |
+| 2 | $(1,0)$ | 0 | 1 | 1 |
+| 3 | $(0,1)$ | 0 | 0 | 0 |
+| 4 | $(2,0)$ | 0 | -52 | -54 |
+| 5 | $(1,1)$ | 0 | 0 | 0 |
+| 6 | $(3,0)$ | 0 | 964 | 1068 |
+| 6 | $(0,2)$ | 0 | 0 | 0 |
+| 7 | $(2,1)$ | 1536 | 0 | 0 |
+| 8 | $(4,0)$ | 120320/3 | -7488 | -9416 |
+| 8 | $(1,2)$ | 2624/3 | 0 | 0 |
+| 9 | $(3,1)$ | -147968/3 | 0 | 0 |
+| 9 | $(0,3)$ | -1216 | 0 | 0 |
+| 10 | $(5,0)$ | -661504 | 20736 | 35712 |
+| 10 | $(2,2)$ | -15616 | 0 | 0 |
+| 11 | $(4,1)$ | 609280 | 0 | 0 |
+| 11 | $(1,3)$ | 15232 | 0 | 0 |
+| 12 | $(6,0)$ | -3465216 | 0 | -41472 |
+| 12 | $(3,2)$ | -79872 | 0 | 0 |
+| 12 | $(0,4)$ | -2304 | 0 | 0 |
+
 ## Evidence · 审计记录
 
 The [combined record](lean/audit/combined.txt) at `d4b88d5e18fff4218c86fd714b3321246e7b2e77` was followed by incremental compilation of the 53-module import closure of [Solution][solution] at `4550d2f686b7a741e321cb2bc72a9f647e151ec8`. The [separate audit][audit] at `7bc5859ece548d5f941d6ba10fc0d2238e63f9c1` records 45 transitive axiom checks, including the exact negative theorem. The only axioms reported for it are `propext`, `Classical.choice` and `Quot.sound`.
 
 The [Comparator report](lean/audit/comparator.json) at `85018c89ee7e7901812c7023ab605da4616a66f4` recorded **accepted** on 12 December 2026 at 04:29:59 UTC. The run used a separately [exported solution](lean/audit/export.json) from the trusted incremental build and no sandbox on macOS. The report records successful challenge build and export, statement comparison, axiom check and the default Lean kernel check. Its own solution build and export are marked skipped. The [source manifest](lean/audit/solution.sha256) contains 53 modules and five verification inputs. The supplementary branch was outside this target.
 
-Comparator 对锁定的合取命题否证给出 **accepted**，只运行默认内核。此次核验使用受信增量构建的独立导出，未启用沙箱。补充入口现按源码对应列示，尚未据此声称整条补充分支已通过编译和公理检查。匿名副本的说明链接替换及可复现范围见 [Lean 说明](lean/README.md)。
+Comparator 对锁定的合取命题否证给出 **accepted**，只运行默认内核。此次核验使用受信增量构建的独立导出，未启用沙箱。补充入口的 [55 项传递公理检查](lean/audit/SupplementAudit.txt)与主否证分开。匿名副本的说明链接替换及可复现范围见 [Lean 说明](lean/README.md)。
+
+The final source and audit snapshot is `dfbbdc6986c2abdbcf423a55c85132bacded8a5c`. The [supplement](lean/output/Supplement.lean) compiled at 04:36:40 UTC. Its [separate audit](lean/audit/SupplementAudit.txt) at 04:37:06 UTC records 55 transitive axiom checks, including the quantitative weight bounds, the unconditional counterexample, and strict inclusion. The two audits cover 100 distinct declarations. Each reported dependency list contains only the same three standard axioms. The [supplement manifest](lean/audit/supplement.sha256) covers the 76-module import closure and six auxiliary inputs. No comparison result is claimed for the supplement.
 
 [challenge]: lean/input/comparator/lean/ResearchAtlas/Atlas0102ScalarEftMomentConvexHull/Refutation/Challenge.lean
 [definition]: lean/output/ResearchAtlas/Atlas0102ScalarEftMomentConvexHull/Definition.lean

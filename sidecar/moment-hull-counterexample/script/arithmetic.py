@@ -4,6 +4,7 @@ from fractions import Fraction as Q
 from functools import lru_cache
 from itertools import combinations_with_replacement, permutations
 from math import comb, factorial, prod
+from pathlib import Path
 
 
 def require(value, description):
@@ -140,8 +141,11 @@ def projection():
             else:
                 coords[m, n] = (W12, B, G12)
     require(len(coords) == 18 and coords[0, 4] == (-2304, 0, 0), "quartic in stu")
-    print("Degree-twelve projection and g_(0,4) coefficient OK")
-    return coords
+    table = ["| $k$ | $(m,n)$ | $W_{12}$ | $B$ | $G_{12}$ |",
+             "| ---: | ---: | ---: | ---: | ---: |"]
+    for (m, n), (w, b, g) in sorted(coords.items(), key=lambda item: (2*item[0][0]+3*item[0][1], item[0][1])):
+        table.append(f"| {2*m+3*n} | $({m},{n})$ | {w} | {b} | {g} |")
+    return "\n".join(table)
 
 
 def rising(x, n):
@@ -199,5 +203,7 @@ def tower():
 if __name__ == "__main__":
     bounds()
     three_mass()
-    projection()
+    table = projection()
+    require(table in (Path(__file__).resolve().parents[1] / "mapping.md").read_text(), "Projection table")
+    print("All 18 degree-twelve projection entries and g_(0,4) coefficient OK")
     tower()

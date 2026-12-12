@@ -127,6 +127,23 @@ def proof_sources():
     modules_used = {name.replace(".", "/")+".lean" for name in main}
     support = {"lakefile.toml", "lean-toolchain", "lake-manifest.json", "comparator.json"}
     require(set(manifest_input) == modules_used | support | {"Audit.lean"}, "Main input files")
+    branch = (LEAN / "audit/SupplementAudit.txt").read_text()
+    branch_printed = re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", branch)
+    require(len(branch_printed) == len(dict(branch_printed)) == 55, "Supplement audit")
+    require(len(set(dict(printed)) | set(dict(branch_printed))) == 100, "Distinct audit declarations")
+    for name, axioms in branch_printed:
+        require({a.strip() for a in axioms.split(",")} <= set(config["permitted_axioms"]), name)
+    for name in ("optimalWeight_lower", "optimalWeight_gt_half", "VS.raw_threshold_two_refined",
+                 "counterexample", "exhaustion_fails", "completedHull_strict"):
+        require("ScalarHull."+name in dict(branch_printed), f"Missing supplement check {name}")
+    supplement_files = set()
+    for line in (LEAN / "audit/supplement.sha256").read_text().splitlines():
+        sha, key = line.split("  ", 1)
+        require(original["output/"+key] == sha, f"Supplement source {key}")
+        supplement_files.add(key)
+    expected = {name.replace(".", "/")+".lean" for name in supplement}
+    require(supplement_files == expected | support | {"Audit.lean", "SupplementAudit.lean"},
+            "Supplement input files")
     receipt = json.loads((LEAN / "audit/export.json").read_text())
     require(receipt["sources"] == {k: v for k, v in manifest_input.items() if k != "Audit.lean"}
             and THEOREM in receipt["command"] and receipt["bytes"] == 272352303
@@ -149,7 +166,8 @@ def proof_sources():
     require(list(report["kernel_reports"]) == ["Lean default"]
             and report["kernel_reports"]["Lean default"]["judgement"] == "success", "Kernel report")
     print("Archived comparison OK, one accepted target, separate export, default kernel, no sandbox")
-    print(f"{len(main)} main modules, {len(supplement-main)} additional modules and {len(printed)} main audit entries OK")
+    print(f"{len(main)} main modules, {len(supplement-main)} additional modules, "
+          f"{len(printed)} main and {len(branch_printed)} supplementary audit entries OK")
     print(f"{len(entries)} archived files, {len(upstream)} Tau Ceti sources, {len(pins)} package pins OK")
     print("Read source digests and recorded output only. No Lean or Comparator invocation.")
 
@@ -215,6 +233,9 @@ if __name__ == "__main__":
     parser.add_argument("--typeset", action="store_true", help="also examine the local TeX build")
     parser.add_argument("--rebuilt", action="store_true", help="examine a new local TeX build without comparing the original PDF hashes")
     args = parser.parse_args()
+    if not args.rebuilt:
+        files = manifest(ROOT, ROOT / "SHA256SUMS")
+        print(f"{len(files)} archived review files match the root inventory")
     proof_sources()
     pdf_checks(args.rebuilt)
     if args.typeset or args.rebuilt:

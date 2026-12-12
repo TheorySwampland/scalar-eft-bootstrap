@@ -7,21 +7,21 @@ The [proof map](../mapping.md) records the mathematical scope and the checks act
 | [Definition][def] | Common predicate for the affirmative and negative statements. |
 | [Solution](output/Solution.lean) | The original negation of the conjunction. It takes positivity at threshold two from the assumed conjunction. |
 | [Supplement](output/Supplement.lean) | The independent positive-weight construction and the conclusions about the individual clauses. |
-| [Audit](output/Audit.lean) · [SupplementAudit](output/SupplementAudit.lean) | Separate type and transitive axiom queries. |
+| [Audit](output/Audit.lean) · [SupplementAudit](output/SupplementAudit.lean) | Separate type and transitive axiom queries. See the [45 main checks](audit/Audit.txt) and [55 supplement checks](audit/SupplementAudit.txt). |
 | [Original negative reference][ref] | A separate comparison input. Its `sorry` is part of the reference template. No proof module imports it. |
 | [Source ledger](source.tsv) · [licence notice](../NOTICE.md) | Recorded input digests, anonymous review digests, external sources and licensing. |
 
 ## Recorded evidence · 留存证据
 
-[合并文件记录](audit/combined.txt)与[分文件审计记录](audit/Audit.txt)给出主否证的实际类型与公理依赖。主入口的依赖闭包共有 53 个模块，包括一个题面定义、27 个 Tau Ceti 文件和 25 个本地模块。补充入口另用 23 个模块。完整的核验范围以[映射](../mapping.md)为准。
+[合并文件记录](audit/combined.txt)与[分文件审计记录](audit/Audit.txt)给出主否证的实际类型与公理依赖。主入口的依赖闭包共有 53 个模块，包括一个题面定义、27 个 Tau Ceti 文件和 25 个本地模块。补充入口另用 23 个模块，已经单独编译并核对传递公理。完整的核验范围以[映射](../mapping.md)为准。
 
-The review snapshot is taken from `85018c89ee7e7901812c7023ab605da4616a66f4`. The project sources in that snapshot are the same as those at `4550d2f686b7a741e321cb2bc72a9f647e151ec8`. The locked reference comes from `72201c4d1bb22ac9b06ba920b9ca0e5daf6e3c9b`.
+The review sources and records are pinned to `dfbbdc6986c2abdbcf423a55c85132bacded8a5c`. The [supplement manifest](audit/supplement.sha256) covers all 76 proof modules, both audit files and the four configuration inputs. The main comparison was recorded at `85018c89ee7e7901812c7023ab605da4616a66f4`. Its proof sources were compiled at `4550d2f686b7a741e321cb2bc72a9f647e151ec8`. Subsequent changes to the separate supplement leave the main import closure unchanged. The locked reference comes from `72201c4d1bb22ac9b06ba920b9ca0e5daf6e3c9b`.
 
 The [original comparison report](audit/comparator.json) records acceptance of the exact negation with the default Lean kernel. It was run on macOS without sandboxing. The solution had already been incrementally built and exported. The comparison process skipped its own solution build and export, built and exported the reference declaration, and checked the statements and axioms. See the [input digests](audit/solution.sha256), [export receipt](audit/export.json) and [toolchain header](audit/export-header.json). The 272,352,303-byte binary export is not packaged. The digests in that receipt are records of the original run.
 
 原报告的验收目标只有合取命题的否证。补充入口、论文的显式参数、十二阶分离和任意原始表示的性质均不在该目标内。原验收使用增量构建结果与单独导出的解答，只使用默认内核，未启用沙箱。
 
-The source ledger gives SHA-256 digests before and after packaging. The only changed source line is a documentation link in [Definition][def]. It points to the canonical public Atlas repository at the original revision. The post-comment text, all imports, every definition, theorem and proof, the comparison fixture, configuration and lockfile are unchanged. The compiler records refer to the original source bytes. No new verification run was performed on the copy.
+The [source ledger](source.tsv) gives SHA-256 digests before and after packaging. The archived solution and supplement manifests refer to the first column of digests. The read-only check matches these to the second column, allowing the single documented change below. The only changed source line is a documentation link in [Definition][def]. It points to the canonical public Atlas repository at the original revision. The post-comment text, all imports, every definition, theorem and proof, the comparison fixture, configuration and lockfile are unchanged. The compiler records refer to the original source bytes. No new verification run was performed on the copy.
 
 匿名版只将 [Definition][def] 文件头的一条文档链接改为同一版本的公开规范网址。前后摘要分列，题面声明、证明和依赖版本不变。留存记录针对原始字节。稿件整理时没有重新运行 Lean。
 
@@ -57,7 +57,7 @@ The [comparison configuration](output/comparator.json) names one theorem, `Resea
 LEAN_NUM_THREADS=1 lake comparator --json
 ```
 
-命令按读者独立重建所需列出。默认构建只取 `Solution`。补充入口与审计文件分别执行，比较目标只有原题的否命题。参考模板与解答使用相同命名空间，不能把两者一同导入。构建产物、依赖缓存和本机配置均未打包。
+命令按读者独立重建所需列出。默认构建只取 `Solution`。补充入口与审计文件分别执行，比较目标只有原题的否命题。参考模板与解答使用相同命名空间，不能把两者一同导入。构建产物、依赖缓存和系统配置均未打包。
 
 [def]: output/ResearchAtlas/Atlas0102ScalarEftMomentConvexHull/Definition.lean
 [ref]: input/comparator/lean/ResearchAtlas/Atlas0102ScalarEftMomentConvexHull/Refutation/Challenge.lean

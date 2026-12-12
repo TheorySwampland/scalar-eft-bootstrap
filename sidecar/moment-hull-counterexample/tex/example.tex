@@ -6,8 +6,8 @@
 {We start with an identity that will also be useful for the positive-weight construction. Let $\{y_i\}$ be finitely many distinct positive squared masses and $(C_{im})$ a real symmetric matrix. Write $D_y=(y-s)^{-1}+(y-t)^{-1}$ and let $v,w$ run over distinct channel positions. Then}
 \begin{equation}\label{eq:pair}
 \begin{aligned}
- \mathcal A(s,t,u)
-   &=\frac12\sum_{i,m}C_{im}
+ \mathcal{A}(s,t,u)
+   &=\frac{1}{2}\sum_{i,m}C_{im}
        \sum_{\substack{v,w\in\{s,t,u\}\\v\ne w}}
        \frac{1}{(y_i-v)(y_m-w)}
      =\sum_i D_{y_i} R_i(u),\\
@@ -87,13 +87,22 @@
 \begin{aligned}
  N&=\sum_{i=1}^3 i^{-3}\sum_{j\in J}r_{ij},&
  p&=\frac{1}{N}\sum_{i=1}^3\sum_{j\in J}i^{-3}r_{ij}\,\delta_{(j,i)},\\
- \widehat{\mathcal A}
-    &=\frac{1}{N}\left(\mathcal A-
+ \widehat{\mathcal{A}}
+    &=\frac{1}{N}\left(\mathcal{A}-
        \sum_{i=1}^3 r_{i0}\sum_{v=s,t,u}\frac{1}{i-v}\right).
 \end{aligned}
 \end{equation}
-\bi{引理~\ref{lem:spectrum} 给出 $0<N<\infty$。取 $\widehat{\mathcal A}$ 在原点展开中次数至少为二的部分。每个齐次项都对 $s,t,u$ 对称，在 $s+t+u=0$ 上可用 $\sigma_2,\sigma_3$ 表示，因为基本对称多项式分别为 $0,-\sigma_2/2,\sigma_3$。由此得到整个系数向量 $g$。}
-{Lemma~\ref{lem:spectrum} gives $0<N<\infty$. Take the expansion of $\widehat{\mathcal A}$ at the origin from degree two onwards. Each homogeneous term is symmetric in $s,t,u$ and can be expressed in $\sigma_2,\sigma_3$ on $s+t+u=0$, since the elementary symmetric polynomials there are $0,-\sigma_2/2,\sigma_3$. This gives the entire vector $g$.}
+\bi{引理~\ref{lem:spectrum} 给出 $0<N<\infty$。重建这个有理函数无须求出所有分波。对 \eqref{eq:geometric} 的每个偶幂取角平均即得其零自旋系数，几何衰减允许逐项平均。再用 $P_j(1)=1$，得到}
+{Lemma~\ref{lem:spectrum} gives $0<N<\infty$. Reconstructing this rational function requires no infinite spin computation. The angular average extracts the scalar coefficient of each even power in \eqref{eq:geometric}, and geometric decay permits termwise averaging. Using also $P_j(1)=1$ gives}
+\begin{equation*}
+\begin{aligned}
+ r_{i0}&=\frac{1}{2}\int_{-1}^{1} R_i\bigl(i(x-1)/2\bigr)\,dx
+      =\frac{2}{i}\sum_{m=1}^{3}C_{im}\log(1+i/m),\\
+ N&=\sum_{i=1}^{3} i^{-3}\bigl(R_i(0)-r_{i0}\bigr).
+\end{aligned}
+\end{equation*}
+\bi{取 $\widehat{\mathcal{A}}$ 在原点展开中次数至少为二的部分。每个齐次项都对 $s,t,u$ 对称，在 $s+t+u=0$ 上可用 $\sigma_2,\sigma_3$ 表示，因为基本对称多项式分别为 $0,-\sigma_2/2,\sigma_3$。由此得到整个系数向量 $g$。}
+{Take the expansion of $\widehat{\mathcal{A}}$ at the origin from degree two onwards. Each homogeneous term is symmetric in $s,t,u$ and can be expressed in $\sigma_2,\sigma_3$ on $s+t+u=0$, since the elementary symmetric polynomials there are $0,-\sigma_2/2,\sigma_3$. This gives the entire vector $g$.}
 
 \bi{为核对色散关系，固定 $u$。与 $s$ 无关的项不影响 $s$ 次数至少为二的系数。对 $k\ge2$、$0\le q\le k-2$，按两个传播子的几何级数直接取系数，得到}
 {To check dispersion, fix $u$. Terms independent of $s$ do not affect coefficients of $s$-degree at least two. For $k\ge2$ and $0\le q\le k-2$, expansion of the two propagators gives}
@@ -115,15 +124,15 @@
 \bi{由支集可知 $G(g)=0$，且三个角矩行的生成函数为}
 {The support gives $G(g)=0$, and the three angular rows have generating functions}
 \begin{equation*}
- \widehat H_i(u)=\frac{R_i(u)-r_{i0}}{Ni^3}.
+ \widehat{H}_i(u)=\frac{R_i(u)-r_{i0}}{Ni^3}.
 \end{equation*}
 \bi{轻端给出 $R_1(0)=7\varepsilon/12$，故 $B(g)=576H_1(0)\le336\varepsilon/N$。中间行则为}
 {At the light level $R_1(0)=7\varepsilon/12$, so $B(g)=576H_1(0)\le336\varepsilon/N$. At the middle level we have}
 \begin{equation*}
  R_2(u)=\frac{1}{2-u}+\frac{1}{4+u}-\frac{1}{3-u}-\frac{1}{5+u}.
 \end{equation*}
-\bi{式~\eqref{eq:filtered} 中的 $B_2(n)$ 等于 $(3+u)(4+u)(5+u)\widehat H_2(u)$ 的 $u^n$ 系数。负向极点消去，标量扣除只产生三次多项式。对 $n=5,6,7$ 取权 $1,-3,2$，又消去 $u=2$ 处的贡献，因为 $1-3/2+2/4=0$。只剩 $u=3$ 处的负项，故}
-{In \eqref{eq:filtered}, $B_2(n)$ is the coefficient of $u^n$ in $(3+u)(4+u)(5+u)\widehat H_2(u)$. The negative poles cancel and scalar subtraction contributes only a cubic polynomial. The weights $1,-3,2$ at $n=5,6,7$ also cancel the pole at $u=2$ since $1-3/2+2/4=0$. Only the negative term at $u=3$ remains, giving}
+\bi{式~\eqref{eq:filtered} 中的 $B_2(n)$ 等于 $(3+u)(4+u)(5+u)\widehat{H}_2(u)$ 的 $u^n$ 系数。负向极点消去，标量扣除只产生三次多项式。对 $n=5,6,7$ 取权 $1,-3,2$，又消去 $u=2$ 处的贡献，因为 $1-3/2+2/4=0$。只剩 $u=3$ 处的负项，故}
+{In \eqref{eq:filtered}, $B_2(n)$ is the coefficient of $u^n$ in $(3+u)(4+u)(5+u)\widehat{H}_2(u)$. The negative poles cancel and scalar subtraction contributes only a cubic polynomial. The weights $1,-3,2$ at $n=5,6,7$ also cancel the pole at $u=2$ since $1-3/2+2/4=0$. Only the negative term at $u=3$ remains, giving}
 \begin{equation}\label{eq:violation}
  W(g)=-\frac{6\cdot7\cdot8}{8N}
       \left(\frac{1}{3^6}-\frac{3}{3^7}+\frac{2}{3^8}\right)
@@ -133,19 +142,19 @@
 {Although $D$ and $N$ may grow as $\varepsilon$ shrinks, the same $N$ cancels when we compare the two terms.}
 
 \begin{lemma}[\bi{十四阶分离}{Separation through degree fourteen}]\label{lem:fourteen}
-\bi{若 $\beta_2>0$，则上述三质量族中存在一个点，可以用总次数至多十四的系数与 $\mathcal H$ 严格分离。}
-{If $\beta_2>0$, some point in the three-mass family above is strictly separated from $\mathcal H$ by coefficients through degree fourteen.}
+\bi{若 $\beta_2>0$，则上述三质量族中存在一个点，可以用总次数至多十四的系数与 $\mathcal{H}$ 严格分离。}
+{If $\beta_2>0$, some point in the three-mass family above is strictly separated from $\mathcal{H}$ by coefficients through degree fourteen.}
 \end{lemma}
 
 \begin{proof}
 \bi{先只用 $\beta_2>0$。对引理~\ref{lem:hull} 给出的 $K$，取 $\varepsilon=1/(10^5(K+1))$。式~\eqref{eq:violation} 给出 $W(g)+KB(g)<0$。记这样的点为 $g_*$，并令}
 {First use only $\beta_2>0$. For $K$ as in Lemma~\ref{lem:hull} take $\varepsilon=1/(10^5(K+1))$. Equation~\eqref{eq:violation} gives $W(g)+KB(g)<0$. Denote such a point by $g_*$ and put}
 \begin{equation*}
- \eta=-\tfrac12(W+KB)(g_*)>0,\qquad
+ \eta=-\tfrac{1}{2}(W+KB)(g_*)>0,\qquad
  \Phi_{14}=W+KB+L(\eta)G.
 \end{equation*}
-\bi{于是 $\Phi_{14}(g_*)=-2\eta$，而 $\Phi_{14}\ge-\eta$ 在 $\mathcal H$ 上成立。由 \eqref{eq:forward} 和 \eqref{eq:test}，$G$ 至多用到 $A(14,0)$，$B$ 至多用到 $A(10,0)$，$W$ 的总次数至多为 $7+7$。这就给出了所需的严格分离。}
-{Then $\Phi_{14}(g_*)=-2\eta$ while $\Phi_{14}\ge-\eta$ on $\mathcal H$. By \eqref{eq:forward} and \eqref{eq:test}, $G$ uses forward entries up to $A(14,0)$, $B$ up to $A(10,0)$, and $W$ uses total degrees at most $7+7$. This proves the asserted strict separation.}
+\bi{于是 $\Phi_{14}(g_*)=-2\eta$，而 $\Phi_{14}\ge-\eta$ 在 $\mathcal{H}$ 上成立。由 \eqref{eq:forward} 和 \eqref{eq:test}，$G$ 至多用到 $A(14,0)$，$B$ 至多用到 $A(10,0)$，$W$ 的总次数至多为 $7+7$。这就给出了所需的严格分离。}
+{Then $\Phi_{14}(g_*)=-2\eta$ while $\Phi_{14}\ge-\eta$ on $\mathcal{H}$. By \eqref{eq:forward} and \eqref{eq:test}, $G$ uses forward entries up to $A(14,0)$, $B$ up to $A(10,0)$, and $W$ uses total degrees at most $7+7$. This proves the asserted strict separation.}
 \end{proof}
 
 \begin{remark}[\bi{一组确定的参数}{A specific choice of parameters}]
@@ -155,8 +164,8 @@
  |A(r,n)|\le c_n+\sum_{a=0}^{n}\binom{r+n-a}{n-a}c_a
  \le 2c_7+\sum_{a=0}^{6}\binom{14-a}{7-a}c_a=165855.
 \end{equation*}
-\bi{右端在 $r=n=7$ 处取得，因为这些界随两指标递增。按移位算子的系数绝对值之和估计，在整个 $\mathcal M$ 上有}
-{The bound is largest at $r=n=7$ by monotonicity in both indices. Summing absolute coefficients of the shift operators bounds the test throughout $\mathcal M$ by}
+\bi{右端在 $r=n=7$ 处取得，因为这些界随两指标递增。按移位算子的系数绝对值之和估计，在整个 $\mathcal{M}$ 上有}
+{The bound is largest at $r=n=7$ by monotonicity in both indices. Summing absolute coefficients of the shift operators bounds the test throughout $\mathcal{M}$ by}
 \begin{equation*}
  |W|\le32\cdot6\cdot8\cdot(3\cdot4\cdot5)\cdot165855
    =15\,285\,196\,800.
@@ -186,12 +195,12 @@
 {On raw data $0\le G\le G_{12}$, and the inequalities pass to the closure. When $G_{12}=0$, equations \eqref{eq:filtered} and \eqref{eq:heavy-mode} give}
 \begin{equation}\label{eq:light-correction}
 \begin{aligned}
-   T(n)&=\tfrac32 T_3(n)-B_1(n),\\
+   T(n)&=\tfrac{3}{2} T_3(n)-B_1(n),\\
    W_{12}&=W+32d_1+\tfrac{32}{3}\bigl(B_1(5)-3B_1(6)\bigr).
 \end{aligned}
 \end{equation}
-\bi{因此在 $\mathcal F\cap\{G_{12}=0\}$ 上，引理~\ref{lem:sign} 的证明给出 $H_1=0$，从而 $W_{12}=W\ge0$。又由前面的系数界，在 $\mathcal M$ 上有}
-{On $\mathcal F\cap\{G_{12}=0\}$ the proof of Lemma~\ref{lem:sign} gives $H_1=0$, hence $W_{12}=W\ge0$. The previous coefficient bound gives, throughout $\mathcal M$,}
+\bi{因此在 $\mathcal{F}\cap\{G_{12}=0\}$ 上，引理~\ref{lem:sign} 的证明给出 $H_1=0$，从而 $W_{12}=W\ge0$。又由前面的系数界，在 $\mathcal{M}$ 上有}
+{On $\mathcal{F}\cap\{G_{12}=0\}$ the proof of Lemma~\ref{lem:sign} gives $H_1=0$, hence $W_{12}=W\ge0$. The previous coefficient bound gives, throughout $\mathcal{M}$,}
 \begin{equation*}
     |W_{12}|\le\tfrac{32}{3}\cdot3\cdot4\cdot60\cdot165855
     =1\,273\,766\,400<K\beta_2 .
@@ -200,10 +209,10 @@
 {These are the two bounds used in the proof of Lemma~\ref{lem:hull}. Replace $W,G$ by $W_{12},G_{12}$, keep $B,K$, and choose a fresh $L_{12}(\eta)\ge0$ for each tolerance $\eta>0$. This yields}
 \begin{equation*}
     W_{12}+KB+L_{12}(\eta)G_{12}\ge-\eta
-    \quad\text{\bi{在 $\mathcal H$ 上}{on $\mathcal H$}}.
+    \quad\text{\bi{在 $\mathcal{H}$ 上}{on $\mathcal{H}$}}.
 \end{equation*}
-\bi{反例满足 $G_{12}(g_*)=0$，但它的轻端必须保留。在 $(2+u)(3+u)(4+u)\widehat H_1(u)$ 中扣去至多三次的多项式后只剩 $210\varepsilon/(N(3-u))$，故}
-{The witness has $G_{12}(g_*)=0$, but we must retain its light contribution. Up to a polynomial of degree at most three, $(2+u)(3+u)(4+u)\widehat H_1(u)$ equals $210\varepsilon/(N(3-u))$. Thus}
+\bi{反例满足 $G_{12}(g_*)=0$，但它的轻端必须保留。在 $(2+u)(3+u)(4+u)\widehat{H}_1(u)$ 中扣去至多三次的多项式后只剩 $210\varepsilon/(N(3-u))$，故}
+{The witness has $G_{12}(g_*)=0$, but we must retain its light contribution. Up to a polynomial of degree at most three, $(2+u)(3+u)(4+u)\widehat{H}_1(u)$ equals $210\varepsilon/(N(3-u))$. Thus}
 \begin{equation*}
    B_1(n)=\frac{210\varepsilon}{N\,3^{n+1}}\quad(n\ge5),\qquad
    B_1(5)-3B_1(6)=0,\qquad
@@ -220,8 +229,8 @@
 \begin{equation*}
  \Phi=W_{12}+KB+L_{12}(\eta_{12})G_{12}.
 \end{equation*}
-\bi{由 $\Phi(g_*)=-2\eta_{12}<-\eta_{12}\le\inf_{\mathcal H}\Phi$ 得 \eqref{eq:strict}。$G_{12}$ 只用到 $A(12,0)$ 为止的前向系数，$W_{12}$ 的总次数至多为 $6+6$，而 $B$ 只用到十阶。在总次数十二上，$W_{12}$ 只有 $F(6,6)$ 的无移位项，给出 $-384A(6,6)$。由于 $[s^6u^6]\sigma_3^4=\binom{4}{2}=6$，而前向项不含 $g_{0,4}$，故 $\Phi$ 中 $g_{0,4}$ 的系数是 $-2304$。}
-{This gives \eqref{eq:strict} since $\Phi(g_*)=-2\eta_{12}<-\eta_{12}\le\inf_{\mathcal H}\Phi$. The forward entries in $G_{12}$ stop at $A(12,0)$, the total degree in $W_{12}$ is at most $6+6$, and $B$ uses only degrees through ten. At total degree twelve only the unshifted term of $F(6,6)$ contributes to $W_{12}$, giving $-384A(6,6)$. Since $[s^6u^6]\sigma_3^4=\binom{4}{2}=6$ and the forward terms omit $g_{0,4}$, the coefficient of $g_{0,4}$ in $\Phi$ is $-2304$.}
+\bi{由 $\Phi(g_*)=-2\eta_{12}<-\eta_{12}\le\inf_{\mathcal{H}}\Phi$ 得 \eqref{eq:strict}。$G_{12}$ 只用到 $A(12,0)$ 为止的前向系数，$W_{12}$ 的总次数至多为 $6+6$，而 $B$ 只用到十阶。在总次数十二上，$W_{12}$ 只有 $F(6,6)$ 的无移位项，给出 $-384A(6,6)$。由于 $[s^6u^6]\sigma_3^4=\binom{4}{2}=6$，而前向项不含 $g_{0,4}$，故 $\Phi$ 中 $g_{0,4}$ 的系数是 $-2304$。}
+{This gives \eqref{eq:strict} since $\Phi(g_*)=-2\eta_{12}<-\eta_{12}\le\inf_{\mathcal{H}}\Phi$. The forward entries in $G_{12}$ stop at $A(12,0)$, the total degree in $W_{12}$ is at most $6+6$, and $B$ uses only degrees through ten. At total degree twelve only the unshifted term of $F(6,6)$ contributes to $W_{12}$, giving $-384A(6,6)$. Since $[s^6u^6]\sigma_3^4=\binom{4}{2}=6$ and the forward terms omit $g_{0,4}$, the coefficient of $g_{0,4}$ in $\Phi$ is $-2304$.}
 
 \bi{最后核对任意原始表示。由 $G(g_*)=0$，支集限制在这三个质量上。在 \eqref{eq:filtered} 中取 $r=5,6,7$，所得矩阵 $(i^{2-r})$ 为范德蒙德矩阵乘可逆对角矩阵。利用 $F(r,n)=F(n,r)$ 反解，可知每个 $B_i(n)$ 在 $n\ge5$ 上都是 $1,2^{2-n},3^{2-n}$ 的线性组合。若某层只有有限自旋或为空，则该层的 $H_i(n)$ 以及 $B_i(n)$ 最终恒为零，故 $B_i(n)$ 在整个 $n\ge5$ 上为零。若 $i=2$，则 $W=d_2=0$。若 $i=3$，则 $T_3$ 恒为零，也有 $W=0$。若 $i=1$，则 $d_1=0$，由 \eqref{eq:heavy-mode} 的非负性和同一极限得 $W\ge0$。三者都与 \eqref{eq:violation} 矛盾。}
 {Finally consider any raw representation. The condition $G(g_*)=0$ confines its support to the three masses. Taking $r=5,6,7$ in \eqref{eq:filtered} gives a matrix $(i^{2-r})$ equal to a Vandermonde matrix times an invertible diagonal matrix. Solving and using $F(r,n)=F(n,r)$ shows that each $B_i(n)$ is a linear combination of $1,2^{2-n},3^{2-n}$ for $n\ge5$. A level with finitely many spins, including an empty level, would make its $H_i(n)$ and hence $B_i(n)$ eventually zero. Then $B_i(n)=0$ for all $n\ge5$. For $i=2$ this gives $W=d_2=0$. For $i=3$ it gives $T_3=0$, again implying $W=0$. For $i=1$ we obtain $d_1=0$, so nonnegativity in \eqref{eq:heavy-mode} and the same limit as before give $W\ge0$. Each case contradicts \eqref{eq:violation}.}
