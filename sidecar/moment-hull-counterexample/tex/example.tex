@@ -1,0 +1,228 @@
+\section{\bi{一个可行的三质量族}{A feasible three-mass family}}\label{sec:example}
+
+\subsection{\bi{双留数与角展开}{Double residues and angular expansion}}
+
+\bi{我们先记下一个后面还要用到的恒等式。设 $\{y_i\}$ 为有限个不同的正质量平方，$(C_{im})$ 为实对称矩阵。记 $D_y=(y-s)^{-1}+(y-t)^{-1}$，并以 $v,w$ 表示三个通道中的不同位置。则}
+{We start with an identity that will also be useful for the positive-weight construction. Let $\{y_i\}$ be finitely many distinct positive squared masses and $(C_{im})$ a real symmetric matrix. Write $D_y=(y-s)^{-1}+(y-t)^{-1}$ and let $v,w$ run over distinct channel positions. Then}
+\begin{equation}\label{eq:pair}
+\begin{aligned}
+ \mathcal A(s,t,u)
+   &=\frac12\sum_{i,m}C_{im}
+       \sum_{\substack{v,w\in\{s,t,u\}\\v\ne w}}
+       \frac{1}{(y_i-v)(y_m-w)}
+     =\sum_i D_{y_i} R_i(u),\\
+ R_i(u)
+   &=\sum_m C_{im}\left(\frac{1}{y_m-u}+\frac{1}{y_m+y_i+u}\right).
+\end{aligned}
+\end{equation}
+\bi{内和计六个有序对，包括 $i=m$ 时也是如此。对涉及 $s,t$ 的乘积使用}
+{The inner sum counts six ordered pairs, including when $i=m$. To see the identity, apply}
+\begin{equation*}
+ \frac{1}{(y_i-s)(y_m-t)}
+ =\frac{(y_i-s)^{-1}+(y_m-t)^{-1}}{y_i+y_m+u}
+\end{equation*}
+\bi{再交换 $i,m$ 即得等式。这里 $R_i$ 是 $(y_i-s)^{-1}$ 的系数，等于通常复留数的相反数。}
+{to the products containing $s,t$ and interchange $i,m$. Here $R_i$ is the coefficient of $(y_i-s)^{-1}$, the negative of the usual complex residue.}
+
+\bi{现在取 $y_i=i$，其中 $i=1,2,3$，并令}
+{Now take $y_i=i$ for $i=1,2,3$ and set}
+\begin{equation}\label{eq:matrix}
+ (C_{im})=
+ \begin{pmatrix}
+    0&0&\varepsilon\\
+    0&1&-1\\
+    \varepsilon&-1&D
+ \end{pmatrix},
+ \qquad \varepsilon>0.
+\end{equation}
+\bi{负项 $C_{23}$ 将使 $W$ 为负。我们要使 $C_{13}$ 尽可能小，因为它控制引理~\ref{lem:hull} 中的 $B$。困难在于第三行仍须具有非负分波。}
+{The negative entry $C_{23}$ will make $W$ negative. We want $C_{13}$ small because it controls $B$ in Lemma~\ref{lem:hull}. The constraint is that the third row must still have nonnegative partial waves.}
+
+\begin{lemma}[\bi{正的谱}{Positive spectrum}]\label{lem:spectrum}
+\bi{对任意 $\varepsilon>0$，存在有限的 $D\ge0$，使 \eqref{eq:matrix} 的三个留数都具有展开}
+{For any $\varepsilon>0$ there is a finite $D\ge0$ for which all three residues of \eqref{eq:matrix} have expansions}
+\begin{equation}\label{eq:residue}
+ R_i(u)=\sum_{\substack{j\ge0\\2\mid j}} r_{ij}P_j(1+2u/i),
+ \qquad r_{ij}>0,
+ \qquad \sum_{\substack{j\ge0\\2\mid j}}r_{ij}v_{j,n}<\infty\quad(n\ge0).
+\end{equation}
+\bi{等式按 $u$ 的各阶系数成立。}
+{The equality holds coefficientwise in $u$.}
+\end{lemma}
+
+\begin{proof}
+\bi{在第 $i$ 行令 $x=1+2u/i$。按照文献~\cite[式 (6)--(9)]{HR} 中的偶幂展开思路，几何级数给出}
+{In row $i$ put $x=1+2u/i$. Expanding in even powers as in \cite[eqs.~(6)--(9)]{HR} gives}
+\begin{equation}\label{eq:geometric}
+ \frac{1}{m-u}+\frac{1}{m+i+u}
+   =\frac{4}{i}\sum_{k\ge0}\frac{x^{2k}}{(1+2m/i)^{2k+1}} .
+\end{equation}
+\bi{写 $a=2k+1$。去掉正因子 $4/i$ 后，三行的系数依次为}
+{Write $a=2k+1$. After removing the positive factor $4/i$, the three coefficients are}
+\begin{equation*}
+   \varepsilon\,7^{-a},\qquad
+   3^{-a}-4^{-a},\qquad
+   \varepsilon(3/5)^a-(3/7)^a+D(1/3)^a.
+\end{equation*}
+\bi{前两项为正。取任意正整数 $h$ 使 $(5/7)^h\le\varepsilon$，并取 $D=(9/7)^h$。当 $a\ge h$ 时，第三行的第一项足以抵消负项。当 $a\le h$ 时，末项足以抵消负项。两种情形下都还留有严格正的贡献。}
+{The first two are positive. Choose any positive integer $h$ with $(5/7)^h\le\varepsilon$ and put $D=(9/7)^h$. For $a\ge h$ the first term of the third row covers the negative term. For $a\le h$ the last term does. In either case a strictly positive contribution remains.}
+
+\bi{由 $P_0=1$ 和递推式}
+{Starting with $P_0=1$, the recurrence}
+\begin{equation*}
+ xP_j(x)=\frac{j+1}{2j+1}P_{j+1}(x)+\frac{j}{2j+1}P_{j-1}(x)
+\end{equation*}
+\bi{（$j=0$ 时省去第二项），可把 $x^{2k}$ 写成 $j\le2k$ 的偶自旋 $P_j$ 的凸组合，其中 $P_{2k}$ 的权严格为正。因此每一个偶自旋的权都严格为正。记这些凸组合的系数为 $d_{kj}$，记 $a_{ik}=[x^{2k}]R_i(i(x-1)/2)$（包含因子 $4/i$），并取 $r_{ij}=\sum_k a_{ik}d_{kj}$。}
+{with the last term omitted at $j=0$ writes $x^{2k}$ as a convex combination of the even $P_j$ with $j\le2k$. The coefficient of $P_{2k}$ is strictly positive, so each even spin gets positive weight. Denote the convex coefficients by $d_{kj}$, the full coefficients by $a_{ik}=[x^{2k}]R_i(i(x-1)/2)$ including the factor $4/i$, and set $r_{ij}=\sum_k a_{ik}d_{kj}$.}
+
+\bi{对固定的 $n$，在 $j\le2k$ 时有 $v_{j,n}\le (2k+n+1)^{2n}/(n!)^2$。每行的 $a_{ik}$ 随 $k$ 几何衰减，故这个界乘以 $a_{ik}$ 可求和。这既证明 \eqref{eq:residue} 的可和性，又允许在 $x=1+2u/i$ 代入后逐阶重排，得到 $[u^n]R_i=i^{-n}\sum_j r_{ij}v_{j,n}$。}
+{For fixed $n$ and $j\le2k$ we have $v_{j,n}\le(2k+n+1)^{2n}/(n!)^2$. The $a_{ik}$ decay geometrically in $k$ in each row, so this bound times $a_{ik}$ is summable. This proves the summability in \eqref{eq:residue} and allows coefficientwise rearrangement after substituting $x=1+2u/i$, giving $[u^n]R_i=i^{-n}\sum_j r_{ij}v_{j,n}$.}
+\end{proof}
+
+\subsection{\bi{去除标量与归一化}{Scalar subtraction and normalization}}
+
+\bi{在刚才的约定下，删去自旋零就要减去相应的标量交换项。令}
+{With our residue convention the scalar exchange is removed by subtraction. Set}
+\begin{equation}\label{eq:normalize}
+\begin{aligned}
+ N&=\sum_{i=1}^3 i^{-3}\sum_{j\in J}r_{ij},&
+ p&=\frac{1}{N}\sum_{i=1}^3\sum_{j\in J}i^{-3}r_{ij}\,\delta_{(j,i)},\\
+ \widehat{\mathcal A}
+    &=\frac{1}{N}\left(\mathcal A-
+       \sum_{i=1}^3 r_{i0}\sum_{v=s,t,u}\frac{1}{i-v}\right).
+\end{aligned}
+\end{equation}
+\bi{引理~\ref{lem:spectrum} 给出 $0<N<\infty$。取 $\widehat{\mathcal A}$ 在原点展开中次数至少为二的部分。每个齐次项都对 $s,t,u$ 对称，在 $s+t+u=0$ 上可用 $\sigma_2,\sigma_3$ 表示，因为基本对称多项式分别为 $0,-\sigma_2/2,\sigma_3$。由此得到整个系数向量 $g$。}
+{Lemma~\ref{lem:spectrum} gives $0<N<\infty$. Take the expansion of $\widehat{\mathcal A}$ at the origin from degree two onwards. Each homogeneous term is symmetric in $s,t,u$ and can be expressed in $\sigma_2,\sigma_3$ on $s+t+u=0$, since the elementary symmetric polynomials there are $0,-\sigma_2/2,\sigma_3$. This gives the entire vector $g$.}
+
+\bi{为核对色散关系，固定 $u$。与 $s$ 无关的项不影响 $s$ 次数至少为二的系数。对 $k\ge2$、$0\le q\le k-2$，按两个传播子的几何级数直接取系数，得到}
+{To check dispersion, fix $u$. Terms independent of $s$ do not affect coefficients of $s$-degree at least two. For $k\ge2$ and $0\le q\le k-2$, expansion of the two propagators gives}
+\begin{equation}\label{eq:propagator}
+ [s^{k-q}u^q]\,D_y P_j(1+2u/y)=y^{-k-1}w_{j;kq}.
+\end{equation}
+\bi{第一项传播子只取角阶 $a=q$。第二项从 $(-s-u)^{k-a}$ 取出 $s^{k-q}u^{q-a}$，产生 \eqref{eq:kernel} 中的二项式与符号。由 \eqref{eq:pair} 和 \eqref{eq:residue}，}
+{The first propagator contributes only at angular order $a=q$. In the second one, extracting $s^{k-q}u^{q-a}$ from $(-s-u)^{k-a}$ gives the binomial and sign in \eqref{eq:kernel}. Thus \eqref{eq:pair} and \eqref{eq:residue} yield}
+\begin{equation*}
+ a_{kq}(g)=\frac{1}{N}\sum_{i=1}^3 i^{-k-1}
+       \sum_{j\in J} r_{ij}w_{j;kq}
+     =\int z^{k-2}w_{j;kq}\,dp .
+\end{equation*}
+\bi{这对每一阶都绝对收敛，因为 $|w_{j;kq}|$ 由有限个 $v_{j,a}$ 的非负线性组合控制。取 $(k,q)=(2,0)$ 得 $a_{20}=2$，故 $g_{1,0}=1$。于是 \eqref{eq:normalize} 的同一个概率测度证明了 $g\in C_0$。}
+{This is absolutely convergent at every order because $|w_{j;kq}|$ is bounded by a finite nonnegative combination of the $v_{j,a}$. At $(k,q)=(2,0)$ we have $a_{20}=2$, hence $g_{1,0}=1$. The single probability measure in \eqref{eq:normalize} therefore proves $g\in C_0$.}
+
+\subsection{\bi{反例的取值}{Evaluation on the witness}}
+
+\bi{由支集可知 $G(g)=0$，且三个角矩行的生成函数为}
+{The support gives $G(g)=0$, and the three angular rows have generating functions}
+\begin{equation*}
+ \widehat H_i(u)=\frac{R_i(u)-r_{i0}}{Ni^3}.
+\end{equation*}
+\bi{轻端给出 $R_1(0)=7\varepsilon/12$，故 $B(g)=576H_1(0)\le336\varepsilon/N$。中间行则为}
+{At the light level $R_1(0)=7\varepsilon/12$, so $B(g)=576H_1(0)\le336\varepsilon/N$. At the middle level we have}
+\begin{equation*}
+ R_2(u)=\frac{1}{2-u}+\frac{1}{4+u}-\frac{1}{3-u}-\frac{1}{5+u}.
+\end{equation*}
+\bi{式~\eqref{eq:filtered} 中的 $B_2(n)$ 等于 $(3+u)(4+u)(5+u)\widehat H_2(u)$ 的 $u^n$ 系数。负向极点消去，标量扣除只产生三次多项式。对 $n=5,6,7$ 取权 $1,-3,2$，又消去 $u=2$ 处的贡献，因为 $1-3/2+2/4=0$。只剩 $u=3$ 处的负项，故}
+{In \eqref{eq:filtered}, $B_2(n)$ is the coefficient of $u^n$ in $(3+u)(4+u)(5+u)\widehat H_2(u)$. The negative poles cancel and scalar subtraction contributes only a cubic polynomial. The weights $1,-3,2$ at $n=5,6,7$ also cancel the pole at $u=2$ since $1-3/2+2/4=0$. Only the negative term at $u=3$ remains, giving}
+\begin{equation}\label{eq:violation}
+ W(g)=-\frac{6\cdot7\cdot8}{8N}
+      \left(\frac{1}{3^6}-\frac{3}{3^7}+\frac{2}{3^8}\right)
+      =-\frac{28}{2187N},\qquad B(g)\le\frac{336\varepsilon}{N}.
+\end{equation}
+\bi{尽管 $D$ 和 $N$ 都可能随 $\varepsilon$ 的减小而变大，比较两项时消去的是同一个 $N$。}
+{Although $D$ and $N$ may grow as $\varepsilon$ shrinks, the same $N$ cancels when we compare the two terms.}
+
+\begin{lemma}[\bi{十四阶分离}{Separation through degree fourteen}]\label{lem:fourteen}
+\bi{若 $\beta_2>0$，则上述三质量族中存在一个点，可以用总次数至多十四的系数与 $\mathcal H$ 严格分离。}
+{If $\beta_2>0$, some point in the three-mass family above is strictly separated from $\mathcal H$ by coefficients through degree fourteen.}
+\end{lemma}
+
+\begin{proof}
+\bi{先只用 $\beta_2>0$。对引理~\ref{lem:hull} 给出的 $K$，取 $\varepsilon=1/(10^5(K+1))$。式~\eqref{eq:violation} 给出 $W(g)+KB(g)<0$。记这样的点为 $g_*$，并令}
+{First use only $\beta_2>0$. For $K$ as in Lemma~\ref{lem:hull} take $\varepsilon=1/(10^5(K+1))$. Equation~\eqref{eq:violation} gives $W(g)+KB(g)<0$. Denote such a point by $g_*$ and put}
+\begin{equation*}
+ \eta=-\tfrac12(W+KB)(g_*)>0,\qquad
+ \Phi_{14}=W+KB+L(\eta)G.
+\end{equation*}
+\bi{于是 $\Phi_{14}(g_*)=-2\eta$，而 $\Phi_{14}\ge-\eta$ 在 $\mathcal H$ 上成立。由 \eqref{eq:forward} 和 \eqref{eq:test}，$G$ 至多用到 $A(14,0)$，$B$ 至多用到 $A(10,0)$，$W$ 的总次数至多为 $7+7$。这就给出了所需的严格分离。}
+{Then $\Phi_{14}(g_*)=-2\eta$ while $\Phi_{14}\ge-\eta$ on $\mathcal H$. By \eqref{eq:forward} and \eqref{eq:test}, $G$ uses forward entries up to $A(14,0)$, $B$ up to $A(10,0)$, and $W$ uses total degrees at most $7+7$. This proves the asserted strict separation.}
+\end{proof}
+
+\begin{remark}[\bi{一组确定的参数}{A specific choice of parameters}]
+\bi{还可以把反例中的参数全部固定下来。由 \eqref{eq:mixed-kernel} 和 \eqref{eq:bound}，对 $2\le r,n\le7$ 有}
+{The witness parameters can all be fixed in advance. By \eqref{eq:mixed-kernel} and \eqref{eq:bound}, for $2\le r,n\le7$ we have}
+\begin{equation*}
+ |A(r,n)|\le c_n+\sum_{a=0}^{n}\binom{r+n-a}{n-a}c_a
+ \le 2c_7+\sum_{a=0}^{6}\binom{14-a}{7-a}c_a=165855.
+\end{equation*}
+\bi{右端在 $r=n=7$ 处取得，因为这些界随两指标递增。按移位算子的系数绝对值之和估计，在整个 $\mathcal M$ 上有}
+{The bound is largest at $r=n=7$ by monotonicity in both indices. Summing absolute coefficients of the shift operators bounds the test throughout $\mathcal M$ by}
+\begin{equation*}
+ |W|\le32\cdot6\cdot8\cdot(3\cdot4\cdot5)\cdot165855
+   =15\,285\,196\,800.
+\end{equation*}
+\bi{由定理~\ref{thm:positive}，$\beta_2>2/5$。因此可以选取}
+{Theorem~\ref{thm:positive} gives $\beta_2>2/5$. We may therefore take}
+\begin{equation}\label{eq:explicit}
+ K=10^{11},\qquad \varepsilon=(5/7)^{112},\qquad D=(9/7)^{112}.
+\end{equation}
+\bi{由于 $10\cdot5^7<7^7$，有 $\varepsilon<10^{-16}$，从而 $336K\varepsilon<336/10^5<28/2187$。引理~\ref{lem:spectrum} 中取 $h=112$ 即可。这里显式给出了反例，分离泛函的系数 $L(\eta)$ 仍由紧性保证存在。}
+{Since $10\cdot5^7<7^7$, we have $\varepsilon<10^{-16}$, so $336K\varepsilon<336/10^5<28/2187$. Take $h=112$ in Lemma~\ref{lem:spectrum}. This specifies the counterexample explicitly. The existence of the separator coefficient $L(\eta)$ still follows from compactness.}
+\end{remark}
+
+\subsection{\bi{降到十二阶}{Reducing the degree to twelve}}
+
+\begin{proof}[\bi{定理~\ref{thm:main} 的证明}{Proof of Theorem~\ref{thm:main}}]
+\bi{取 \eqref{eq:explicit} 的参数及相应的 $g_*$。这里使用下一节独立证明的 $\beta_2>2/5$。降低分离次数有两个原因。首先，$z^2=1$ 是允许区间的端点，消失多项式在那里只需一个一次因子便能保持非负。其次，在引理~\ref{lem:sign} 的符号论证中，轻端一行已经消失，可以少消去一个等比数列。具体地，令}
+{Take the parameters of \eqref{eq:explicit} and the corresponding $g_*$. We use $\beta_2>2/5$, proved independently in the next section. Two observations lower the separating degree. First, $z^2=1$ is an endpoint of the allowed interval, so a single linear factor there suffices to keep the vanishing polynomial nonnegative. Second, the light row already vanishes in the sign argument of Lemma~\ref{lem:sign}, leaving one fewer geometric mode to eliminate. Put}
+\begin{equation}\label{eq:twelve}
+\begin{aligned}
+   G_{12}(A)&=\Phi_A\bigl((1-z^2)\psi(z)^2\bigr),\\
+   T(n)&=F(5,n)-2F(6,n),\\
+   W_{12}(A)&=-\frac{32}{3}\bigl(T(5)-3T(6)\bigr).
+\end{aligned}
+\end{equation}
+\bi{在原始数据上 $0\le G\le G_{12}$，故在闭包中也成立。当 $G_{12}=0$ 时，由 \eqref{eq:filtered} 和 \eqref{eq:heavy-mode} 得}
+{On raw data $0\le G\le G_{12}$, and the inequalities pass to the closure. When $G_{12}=0$, equations \eqref{eq:filtered} and \eqref{eq:heavy-mode} give}
+\begin{equation}\label{eq:light-correction}
+\begin{aligned}
+   T(n)&=\tfrac32 T_3(n)-B_1(n),\\
+   W_{12}&=W+32d_1+\tfrac{32}{3}\bigl(B_1(5)-3B_1(6)\bigr).
+\end{aligned}
+\end{equation}
+\bi{因此在 $\mathcal F\cap\{G_{12}=0\}$ 上，引理~\ref{lem:sign} 的证明给出 $H_1=0$，从而 $W_{12}=W\ge0$。又由前面的系数界，在 $\mathcal M$ 上有}
+{On $\mathcal F\cap\{G_{12}=0\}$ the proof of Lemma~\ref{lem:sign} gives $H_1=0$, hence $W_{12}=W\ge0$. The previous coefficient bound gives, throughout $\mathcal M$,}
+\begin{equation*}
+    |W_{12}|\le\tfrac{32}{3}\cdot3\cdot4\cdot60\cdot165855
+    =1\,273\,766\,400<K\beta_2 .
+\end{equation*}
+\bi{这正是引理~\ref{lem:hull} 的证明所需的两个界。以 $W_{12},G_{12}$ 代替 $W,G$，保留 $B,K$，每个误差 $\eta>0$ 重新选取 $L_{12}(\eta)\ge0$，即得}
+{These are the two bounds used in the proof of Lemma~\ref{lem:hull}. Replace $W,G$ by $W_{12},G_{12}$, keep $B,K$, and choose a fresh $L_{12}(\eta)\ge0$ for each tolerance $\eta>0$. This yields}
+\begin{equation*}
+    W_{12}+KB+L_{12}(\eta)G_{12}\ge-\eta
+    \quad\text{\bi{在 $\mathcal H$ 上}{on $\mathcal H$}}.
+\end{equation*}
+\bi{反例满足 $G_{12}(g_*)=0$，但它的轻端必须保留。在 $(2+u)(3+u)(4+u)\widehat H_1(u)$ 中扣去至多三次的多项式后只剩 $210\varepsilon/(N(3-u))$，故}
+{The witness has $G_{12}(g_*)=0$, but we must retain its light contribution. Up to a polynomial of degree at most three, $(2+u)(3+u)(4+u)\widehat H_1(u)$ equals $210\varepsilon/(N(3-u))$. Thus}
+\begin{equation*}
+   B_1(n)=\frac{210\varepsilon}{N\,3^{n+1}}\quad(n\ge5),\qquad
+   B_1(5)-3B_1(6)=0,\qquad
+   d_1=\frac{140\varepsilon}{2187N}.
+\end{equation*}
+\bi{由 \eqref{eq:violation} 和 \eqref{eq:light-correction}，}
+{By \eqref{eq:violation} and \eqref{eq:light-correction},}
+\begin{equation}\label{eq:twelve-value}
+  N(W_{12}+KB)(g_*)\le
+  \frac{-28+4480\varepsilon}{2187}+336K\varepsilon<0.
+\end{equation}
+\bi{最后一个不等式由 $4480\varepsilon<1$ 及 $336K\varepsilon<336/10^5<27/2187$ 得到。令 $\eta_{12}=-(W_{12}+KB)(g_*)/2$。取}
+{The last inequality follows from $4480\varepsilon<1$ and $336K\varepsilon<336/10^5<27/2187$. Put $\eta_{12}=-(W_{12}+KB)(g_*)/2$. Then}
+\begin{equation*}
+ \Phi=W_{12}+KB+L_{12}(\eta_{12})G_{12}.
+\end{equation*}
+\bi{由 $\Phi(g_*)=-2\eta_{12}<-\eta_{12}\le\inf_{\mathcal H}\Phi$ 得 \eqref{eq:strict}。$G_{12}$ 只用到 $A(12,0)$ 为止的前向系数，$W_{12}$ 的总次数至多为 $6+6$，而 $B$ 只用到十阶。在总次数十二上，$W_{12}$ 只有 $F(6,6)$ 的无移位项，给出 $-384A(6,6)$。由于 $[s^6u^6]\sigma_3^4=\binom{4}{2}=6$，而前向项不含 $g_{0,4}$，故 $\Phi$ 中 $g_{0,4}$ 的系数是 $-2304$。}
+{This gives \eqref{eq:strict} since $\Phi(g_*)=-2\eta_{12}<-\eta_{12}\le\inf_{\mathcal H}\Phi$. The forward entries in $G_{12}$ stop at $A(12,0)$, the total degree in $W_{12}$ is at most $6+6$, and $B$ uses only degrees through ten. At total degree twelve only the unshifted term of $F(6,6)$ contributes to $W_{12}$, giving $-384A(6,6)$. Since $[s^6u^6]\sigma_3^4=\binom{4}{2}=6$ and the forward terms omit $g_{0,4}$, the coefficient of $g_{0,4}$ in $\Phi$ is $-2304$.}
+
+\bi{最后核对任意原始表示。由 $G(g_*)=0$，支集限制在这三个质量上。在 \eqref{eq:filtered} 中取 $r=5,6,7$，所得矩阵 $(i^{2-r})$ 为范德蒙德矩阵乘可逆对角矩阵。利用 $F(r,n)=F(n,r)$ 反解，可知每个 $B_i(n)$ 在 $n\ge5$ 上都是 $1,2^{2-n},3^{2-n}$ 的线性组合。若某层只有有限自旋或为空，则该层的 $H_i(n)$ 以及 $B_i(n)$ 最终恒为零，故 $B_i(n)$ 在整个 $n\ge5$ 上为零。若 $i=2$，则 $W=d_2=0$。若 $i=3$，则 $T_3$ 恒为零，也有 $W=0$。若 $i=1$，则 $d_1=0$，由 \eqref{eq:heavy-mode} 的非负性和同一极限得 $W\ge0$。三者都与 \eqref{eq:violation} 矛盾。}
+{Finally consider any raw representation. The condition $G(g_*)=0$ confines its support to the three masses. Taking $r=5,6,7$ in \eqref{eq:filtered} gives a matrix $(i^{2-r})$ equal to a Vandermonde matrix times an invertible diagonal matrix. Solving and using $F(r,n)=F(n,r)$ shows that each $B_i(n)$ is a linear combination of $1,2^{2-n},3^{2-n}$ for $n\ge5$. A level with finitely many spins, including an empty level, would make its $H_i(n)$ and hence $B_i(n)$ eventually zero. Then $B_i(n)=0$ for all $n\ge5$. For $i=2$ this gives $W=d_2=0$. For $i=3$ it gives $T_3=0$, again implying $W=0$. For $i=1$ we obtain $d_1=0$, so nonnegativity in \eqref{eq:heavy-mode} and the same limit as before give $W\ge0$. Each case contradicts \eqref{eq:violation}.}
+\end{proof}

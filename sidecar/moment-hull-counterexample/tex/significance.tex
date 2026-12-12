@@ -1,0 +1,77 @@
+\opentitle
+\markboth{\bi{重要性说明}{Significance}}{\bi{重要性说明}{Significance}}
+\bi{\lead{结论}在标量有效场论的矩问题中，固定第二阈值并最大化孤立自旋二态的归一化耦合平方。即使取遍所有阈值、所有极限最优点及允许的质量缩放，所得闭凸包仍遗漏满足全部色散矩条件的点。一个只用总次数至多十二的系数的线性泛函，将其中一个原始可行点与该闭凸包严格分离。}
+{\lead{Result}In the scalar EFT moment problem, maximize the normalized squared coupling of an isolated spin-two state at a fixed second threshold. Even with every threshold, every limiting maximizer and every allowed mass rescaling, the resulting closed convex hull misses data satisfying all dispersion moment conditions. A linear functional of coefficients through degree twelve strictly separates one such raw feasible point from the hull.}
+
+\section*{\bi{一种优化能否确定整个可行域}{Can one optimization recover the whole region?}}
+
+\bi{在四维相同无质量实标量的散射问题中，去除自旋零交换，只允许自旋 $j\ge2$ 为偶数，谱权非负。把质量隙的平方定为一，令 $y$ 表示质量平方。原始可行性要求同一个概率测度对每一阶色散核都绝对可积，其矩同时给出所有二次减除的交叉对称系数。令 $C$ 为这些系数向量的逐系数闭包。}
+{Consider identical massless real scalars in four dimensions. Remove spin-zero exchange and allow nonnegative weights on even spins $j\ge2$. Let $y$ denote squared mass in units of the squared gap. Raw feasibility requires one probability measure to integrate every dispersive kernel absolutely and reproduce all prescribed crossing coefficients in the twice-subtracted relations. Write $C$ for the coefficientwise closure of these vectors.}
+
+\bi{把质量平方为一的谱限制为权重 $b$ 的自旋二原子，要求其余谱满足 $y\ge\mu>1$。在原始数据上取 $b$ 的上确界 $\beta_\mu$。将系数向量和 $b$ 一起取闭包，再在 $b=\beta_\mu$ 处取截面，得到 $E_\mu$。这样保留所有趋近最优值的系数极限，不要求存在唯一的最优振幅。}
+{At $y=1$ allow only a spin-two atom of weight $b$, with the rest of the spectrum at $y\ge\mu>1$. Take the supremum $\beta_\mu$ of $b$ over the raw data. Close the pairs of coefficient vector and weight jointly, then take the slice $b=\beta_\mu$ to obtain $E_\mu$. This retains every limit along near-maximizing sequences without assuming a unique extremal amplitude.}
+
+\bi{令 $S_\lambda$ 把质量平方乘以有限因子 $\lambda\ge1$，并恢复二阶归一化。论文证明了精确矩问题~\cite{noteAtlas} 中的严格包含}
+{Let $S_\lambda$ multiply squared masses by a finite factor $\lambda\ge1$ and restore the degree-two normalization. For the precise moment problem \cite{noteAtlas}, the paper proves the strict inclusion}
+\begin{equation*}
+  \boxed{\displaystyle
+  \mathcal H=\overline{\operatorname{conv}}
+  \{S_\lambda e:\mu>1,\ 1\le\lambda<\infty,\ e\in E_\mu\}
+  \ \subsetneq\ C .}
+\end{equation*}
+\bi{这里先作有限凸组合，再逐系数取闭包。反例本身有原始测度，因而不能把遗漏归因于无穷远处的形式端点。}
+{Finite convex combinations precede coefficientwise closure. The counterexample itself has a raw measure, so the omission cannot be attributed to a formal endpoint at infinity.}
+
+\section*{\bi{每个有限阈值都有正权}{Every finite threshold permits positive weight}}
+
+\bi{独立地，利用已有的变形留数族~\cite{noteCHR}，在去除各层标量之前先乘以二次交叉不变量，便可在首层保留孤立自旋二原子。有限插值保证交叉对称性，离散正交多项式递推保证偏波非负。归一化后得到}
+{Independently, for a known family of deformed residues \cite{noteCHR}, multiplying by the quadratic crossing invariant before scalar subtraction leaves an isolated spin-two atom at the first level. Finite interpolation gives crossing and a discrete orthogonal polynomial recurrence gives partial-wave positivity. Normalization yields}
+\begin{equation*}
+   \beta_\mu>\frac{\mu+2}{4\mu+2}>\frac14\quad(\mu>1),
+   \qquad \beta_\mu\ge\frac{360}{719}>\frac12\quad(1<\mu\le2).
+\end{equation*}
+\bi{第二个界在整个区间用同一个标记对实现。这些下界不要求该构造取得最优值。}
+{One marked pair supplies the second bound throughout the interval. Neither bound requires that the construction attain the optimum.}
+
+\clearpage
+\section*{\bi{负双留数为何能与正谱相容}{How a negative double residue coexists with a positive spectrum}}
+
+\bi{反例只有三个质量平方 $1,2,3$。两个不同通道的传播子相乘，对全部通道置换求和，并以对称矩阵 $C_{im}$ 加权。判定正性时要看每一行合成后的偏波，而矩阵元本身可以为负。选取}
+{The counterexample uses just three squared masses, $1,2,3$. We multiply propagators from two distinct channels, sum over channel permutations and weight the pairs by a symmetric matrix $C_{im}$. Positivity concerns the partial waves of each combined row. Individual matrix entries can be negative. Choose}
+\begin{equation*}
+  (C_{im})=\begin{pmatrix}0&0&\varepsilon\\0&1&-1\\\varepsilon&-1&D\end{pmatrix},
+  \qquad \varepsilon=(5/7)^{112},\quad D=(9/7)^{112}.
+\end{equation*}
+
+\bi{在最重一行，角变量偶次幂的系数正比于 $\varepsilon(3/5)^a-(3/7)^a+D(1/3)^a$，其中 $a$ 为正奇数。第一项衰减最慢，因而即使 $\varepsilon$ 很小也足以控制高阶。末项控制低阶。每个偶次幂又是偶自旋勒让德多项式的凸组合。扣除标量后，同一份概率测度在三个质量上都有无穷多个正权自旋。}
+{In the heaviest row each even angular power has coefficient proportional to $\varepsilon(3/5)^a-(3/7)^a+D(1/3)^a$ for a positive odd $a$. The first term decays most slowly and controls high orders even for tiny $\varepsilon$. The last term controls low orders. Each even power is a convex combination of even Legendre polynomials. After scalar subtraction the same probability measure has infinitely many positive spin weights at all three masses.}
+
+\section*{\bi{为何不能通过混合和取极限补回}{Why mixing and taking limits cannot recover the point}}
+
+\bi{前向系数给出非负线性型 $G_{12}$，它的零点把原始谱的质量平方限制到 $\{1,2,3\}$。在这个面上，$B$ 是最轻层总权的 $576$ 倍，$W_{12}$ 是轻层与中间层角矩的线性组合。论文证明，整个目标闭凸包在这个面上都满足 $W_{12}+10^{11}B\ge0$。反例却满足}
+{A nonnegative forward functional $G_{12}$ vanishes precisely on raw spectra confined to squared masses $1,2,3$. On this face $B$ is $576$ times the total light weight and $W_{12}$ combines angular moments of the light and middle levels. The entire proposed hull satisfies $W_{12}+10^{11}B\ge0$ on this face. The counterexample instead has}
+\begin{equation*}
+   W_{12}=\frac{-28+4480\varepsilon}{2187N},\qquad B\le\frac{336\varepsilon}{N},
+   \qquad W_{12}+10^{11}B<0,
+\end{equation*}
+\bi{其中 $N>0$ 是同一个归一化常数。为排除面外点逼近，先给线性型加上 $L G_{12}$，把标记权与上确界之差的绝对值保留在不等式中，直到取完联合闭包的最优截面。紧性保证给定误差时存在统一的 $L$。利用质量隙的端点，分离次数从十四降到十二，而符号证明仍使用任意高阶的交叉关系。}
+{with one common normalization $N>0$. To exclude approximation from off the face, the proof adds $LG_{12}$ and retains the discrepancy in the marked weight until the optimal joint slice is taken. Compactness supplies a uniform $L$ at each tolerance. Using the gap endpoint lowers the separating degree from fourteen to twelve. The sign proof still uses crossing at arbitrarily high orders.}
+
+\bi{\lead{适用范围}已有有限乘积中也出现负双留数~\cite{noteSV}。这里的关键在于保持正谱时可以调小轻端贡献，使之违反整个闭凸包的约束。结论限于形式矩问题，未建立与解析振幅猜想~\cite{noteBEGL} 的等价性，也不涉及完整非线性幺正性或紫外完备性。}
+{\lead{Scope}Negative double residues already occur in finite products \cite{noteSV}. The key is to reduce the light contribution enough to violate the hull constraint while preserving positivity. The result concerns formal moments. It establishes no equivalence with the analytic amplitude conjecture \cite{noteBEGL} and makes no claim about full nonlinear unitarity or ultraviolet completion.}
+
+\begingroup
+\footnotesize
+\renewcommand{\refname}{\bi{文献线索}{Selected reading}}
+\titleformat{\section}{\color{ink}\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+\begin{thebibliography}{9}
+\raggedright
+\setlength{\itemsep}{1pt}
+\setlength{\parskip}{0pt}
+\bibitem{noteAtlas} Theoretical Physics Research Atlas, \atlaslink{problems/102-scalar-eft-moment-convex-hull.md}{Problem 102}, \atlaslink{records/scalar-eft-convex-hull-refinement-2026-10-22.md}{(F1)--(F7)}, \texttt{a722fedb9ed2}.
+\bibitem{noteCHR} C.~Cheung, A.~Hillman and G.~N.~Remmen, \arxiv{2408.03362v2}, eqs.~(6)--(9).
+\bibitem{noteSV} L.-Q.~Shao and A.~Vichi, \arxiv{2607.27300v2}, eqs.~(37), (65), (71).
+\bibitem{noteBEGL} J.~Berman, H.~Elvang, N.~Geiser and L.~L.~Lin, \arxiv{2412.13368v1}, §§4.1--4.2.
+\end{thebibliography}
+\endgroup

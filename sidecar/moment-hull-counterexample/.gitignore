@@ -1,0 +1,6 @@
+tex/.aux/
+tmp/
+lean/output/.lake/
+lean/output/.cache/
+lean/output/.olean/
+__pycache__/

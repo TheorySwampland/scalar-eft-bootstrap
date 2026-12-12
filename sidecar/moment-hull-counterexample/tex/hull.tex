@@ -1,0 +1,47 @@
+\section{\bi{从面上的符号到闭凸包}{From the sign on the face to the closed hull}}\label{sec:hull}
+
+\bi{一个极限点即使落在 $G=0$ 的面上，逼近它的凸组合也可能完全由面外的点组成。为此，我们先在面外建立一个允许任意小误差的不等式。以下将 $W,B,G$ 作用于 $g$ 理解为作用于 \eqref{eq:coefficient} 的 $A$，作用于 $M$ 则理解为作用于 $\mathcal D M$。}
+{A limit point on $G=0$ may be approached by convex combinations made entirely of points off the face. We therefore start with an inequality off the face that allows an arbitrarily small error. In this section $W,B,G$ applied to $g$ act on the array $A$ of \eqref{eq:coefficient}, and applied to $M$ they act on $\mathcal D M$.}
+
+\begin{lemma}[\bi{一致的半空间}{Uniform half-space}]\label{lem:hull}
+\bi{设 $\beta_2>0$。取任意 $K\ge0$ 使 $W\ge-K\beta_2$ 在 $\mathcal M$ 上成立。这样的 $K$ 由紧性保证存在。则对每个 $\eta>0$，存在一个有限的 $L=L(\eta)\ge0$，使}
+{Suppose $\beta_2>0$. Fix any $K\ge0$ such that $W\ge-K\beta_2$ on $\mathcal M$. Such a $K$ exists by compactness. For each $\eta>0$ there is a finite $L=L(\eta)\ge0$ such that}
+\begin{equation}\label{eq:halfspace}
+   (W+KB+LG)(g)\ge-\eta\qquad(g\in\mathcal H).
+\end{equation}
+\bi{特别地，在 $\mathcal H\cap\{G=0\}$ 上必有 $W+KB\ge0$。}
+{In particular, $W+KB\ge0$ on $\mathcal H\cap\{G=0\}$.}
+\end{lemma}
+
+\begin{proof}
+\bi{先看紧集 $\mathcal F$。当 $G=0$ 时，引理~\ref{lem:sign} 给出 $W\ge0$。当 $G>0$ 时，取足够大的 $l\ge0$ 即可使 $W+lG>-\eta$。因而下列相对开集构成递增开覆盖}
+{Start on the compact set $\mathcal F$. When $G=0$, Lemma~\ref{lem:sign} gives $W\ge0$. When $G>0$, a sufficiently large $l\ge0$ gives $W+lG>-\eta$. Thus the relatively open sets}
+\begin{equation*}
+   \{M\in\mathcal F:W(M)+lG(M)>-\eta\},\qquad l\ge0\bi{\text{。}}{}
+\end{equation*}
+\bi{由紧性，某一个 $L$ 就能覆盖整个 $\mathcal F$。}
+{form an increasing cover of $\mathcal F$. Compactness gives a single $L$ that works throughout $\mathcal F$.}
+
+\bi{任取 $(g,b)\in G_\mu$ 及 $\lambda\ge1$。把 \eqref{eq:marked} 的整个测度沿 $y\mapsto\lambda y$ 推前，所得测度记为 $p'$。它对 $S_\lambda g$ 可行，故 $M(p')\in\mathcal M$。下面按两个参数的位置分别处理。}
+{Take any $(g,b)\in G_\mu$ and $\lambda\ge1$. Push the entire measure in \eqref{eq:marked} forward by $y\mapsto\lambda y$ and call the result $p'$. It is feasible for $S_\lambda g$, so $M(p')\in\mathcal M$. There are two cases.}
+
+\bi{\lead{若 $\mu>3/2$ 或 $\lambda>3/2$，}余量在缩放后几乎处处满足 $z\le2/3$。标记原子虽可在这个区间之外，但对 $n\ge3$ 有 $v_{2,n}=0$。故 $M_{d+1,n}(p')\le(2/3)M_{d,n}(p')$ 对每个 $d\ge0$、$n\ge3$ 都成立。于是 $M(p')\in\mathcal F$，刚才选定的 $L$ 适用。}
+{\lead{If $\mu>3/2$ or $\lambda>3/2$,}the scaled remainder satisfies $z\le2/3$ almost everywhere. The marked atom may lie outside this interval, but $v_{2,n}=0$ for $n\ge3$. Hence $M_{d+1,n}(p')\le(2/3)M_{d,n}(p')$ for every $d\ge0$ and $n\ge3$. This places $M(p')$ in $\mathcal F$, where our choice of $L$ applies.}
+
+\bi{\lead{若 $\mu\le3/2$ 且 $\lambda\le3/2$，}标记原子位于 $z=1/\lambda\ge2/3$。在那里 $\psi(z)^2\ge((7/9)\cdot3)^2\ge1$，所以 $B(S_\lambda g)\ge b$。再由 $G_2\subseteq G_\mu$ 得到}
+{\lead{If $\mu\le3/2$ and $\lambda\le3/2$,}the mark sits at $z=1/\lambda\ge2/3$. There $\psi(z)^2\ge((7/9)\cdot3)^2\ge1$, so $B(S_\lambda g)\ge b$. The inclusion $G_2\subseteq G_\mu$ now gives}
+\begin{equation*}
+   \beta_2\le\beta_\mu\le B(S_\lambda g)+|\beta_\mu-b|.
+\end{equation*}
+\bi{结合 $W\ge-K\beta_2$ 和 $G\ge0$，这一情形无需误差项。因 $K,B\ge0$，两种情形都满足}
+{Together with $W\ge-K\beta_2$ and $G\ge0$, this yields the bound with zero error in this case. Since $K,B\ge0$, both cases give}
+\begin{equation}\label{eq:joint}
+   (W+KB+LG)(S_\lambda g)+K|\beta_\mu-b|\ge-\eta .
+\end{equation}
+
+\bi{固定 $\mu,\lambda$ 后，\eqref{eq:joint} 左端是 $(g,b)$ 的连续函数。因此不等式传至 $K_\mu$，在 $b=\beta_\mu$ 的截面上最后一项才消失。由于 $K,L$ 与这两个参数以及所取的极限最优点无关，\eqref{eq:halfspace} 的同一个闭半空间包含每个生成元，因而包含每个有限凸组合及其逐系数闭包。最后在 $G=0$ 上令 $\eta\downarrow0$，此时无须控制 $L(\eta)$ 的增长。}
+{With $\mu,\lambda$ fixed, the left side of \eqref{eq:joint} is continuous in $(g,b)$. The inequality extends to $K_\mu$, and the last term vanishes upon taking the slice $b=\beta_\mu$. The constants $K,L$ are independent of both parameters and of the limiting maximizer. The same closed half-space in \eqref{eq:halfspace} thus contains every generator, every finite convex combination, and their coefficientwise closure. Finally let $\eta\downarrow0$ on $G=0$, where no control on the growth of $L(\eta)$ is needed.}
+\end{proof}
+
+\bi{这个论证始终保留标记权。在 $\mu$ 变化时不需要 $\beta_\mu$ 的连续性，也不必把最优化与投影交换。}
+{The argument retains the marked weight throughout. It needs no continuity of $\beta_\mu$ in $\mu$ and never interchanges optimization with projection.}

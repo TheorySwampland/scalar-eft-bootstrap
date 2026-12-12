@@ -1,0 +1,92 @@
+\section{\bi{问题与主要结论}{Question and main result}}\label{sec:problem}
+
+\bi{设有一族满足交叉对称性和正性条件的四点散射数据。在指定的质量处尽量增大一个耦合，往往能找到可行域的边界。但只改变下一个质量阈值，再把所得边界点缩放和混合，能否逼近可行域中的每一点？这要求同一种优化问题在整个系数空间中选出足够多的生成元。}
+{Consider four-point scattering data subject to crossing and positivity. Maximizing one coupling at a prescribed mass can locate a boundary of the allowed region. Can one approximate every point of that region by varying the next threshold, rescaling the resulting boundary data, and mixing them? This asks a single type of optimization to select enough generators for the entire coefficient space.}
+
+\bi{这个问题源自 Berman、Elvang、Geiser 和 Lin 对相同无质量实标量散射的研究\cite[§§4.1--4.2]{BEGL}。他们用截断的色散关系研究若干低阶投影，并提出振幅的凸包猜想。我们研究其精确定义的一种矩空间版本\cite{Atlas,Record}。这里外线是标量，交换谱中删去自旋零，幺正性只在正谱测度的层次出现。我们不假定最优解唯一，也不要求任意形式矩数据都能重构为解析振幅。}
+{The question is motivated by the study of identical massless real scalars by Berman, Elvang, Geiser and Lin \cite[§§4.1--4.2]{BEGL}. They tested low-degree projections with truncated dispersion relations and proposed a convex hull conjecture for amplitudes. We consider the precise moment formulation of \cite{Atlas,Record}. The external particles are scalars, spin zero is removed from the exchange spectrum, and unitarity enters only through positive spectral measures. We assume neither uniqueness of the optimizer nor analytic reconstruction from arbitrary formal data.}
+
+\subsection{\bi{同一测度下的全部阶}{One measure for all orders}}
+
+\bi{令 $s+t+u=0$，记 $\sigma_2=s^2+t^2+u^2$、$\sigma_3=stu$。在指标集 $I=\{(m,n)\in\mathbb Z_{\ge0}^2:2m+3n\ge2\}$ 上取实系数向量 $g\in V=\mathbb R^I$，赋予 $V$ 乘积拓扑。每个次数 $k\ge2$ 的交叉对称性通过下式实现。}
+{Let $s+t+u=0$ and write $\sigma_2=s^2+t^2+u^2$, $\sigma_3=stu$. Take $g\in V=\mathbb R^I$ with the product topology, where $I=\{(m,n)\in\mathbb Z_{\ge0}^2:2m+3n\ge2\}$. We build crossing into the homogeneous polynomial of each degree $k\ge2$ by setting}
+\begin{equation}\label{eq:coefficient}
+  \sum_{2m+3n=k}g_{m,n}\,\sigma_2^m\sigma_3^n
+  =\sum_{q=0}^{k}a_{kq}(g)s^{k-q}u^q,
+  \qquad A(r,n)=a_{r+n,n}(g).
+\end{equation}
+\bi{例如六阶同时保留 $g_{3,0}$ 和 $g_{0,2}$。交换 $s,u$ 给出 $A(r,n)=A(n,r)$。我们不对各阶之和施加收敛条件。}
+{For example, degree six retains both $g_{3,0}$ and $g_{0,2}$. Interchanging $s,u$ gives $A(r,n)=A(n,r)$. No convergence condition is imposed on the sum over degrees.}
+
+\bi{在质量隙单位下以 $y\ge1$ 表示质量平方，以 $z=1/y$ 表示其倒数，自旋取值于 $J=\{2,4,6,\ldots\}$。四维的角核取自二次减除色散关系\cite[eqs.~(2.45)--(2.46), Appendix B]{BEGL}。用 $P_j(1)=1$ 归一化勒让德多项式，定义}
+{In gap units let $y\ge1$ denote squared mass, $z=1/y$ its reciprocal and $J=\{2,4,6,\ldots\}$ the allowed spins. The four-dimensional angular kernel comes from the twice-subtracted dispersion relation \cite[eqs.~(2.45)--(2.46), Appendix B]{BEGL}. With $P_j(1)=1$ for the Legendre polynomials, put}
+\begin{equation}\label{eq:kernel}
+\begin{aligned}
+  P_j(1+2x)&=\sum_{a\ge0}v_{j,a}x^a,&
+  v_{j,a}&=\begin{cases}
+    \dfrac{(j+a)!}{(j-a)!(a!)^2},&0\le a\le j,\\[3pt]
+    0,&a>j,
+  \end{cases}\\
+  w_{j;kq}&=\sum_{a=0}^q\binom{k-a}{q-a}
+       \bigl(\delta_{aq}+(-1)^{k-a}\bigr)v_{j,a}.&&
+\end{aligned}
+\end{equation}
+
+\begin{definition}[\bi{可行性}{Feasibility}]\label{def:feasible}
+\bi{称 $(g,p)$ 可行，若 $g_{1,0}=1$，$p$ 是 $J\times[1,\infty)$ 上的一个 Borel 概率测度，且对每个整数 $k\ge2$、$0\le q\le k-2$ 都有}
+{A pair $(g,p)$ is feasible if $g_{1,0}=1$, $p$ is a Borel probability measure on $J\times[1,\infty)$, and for every integer $k\ge2$ and $0\le q\le k-2$,}
+\begin{equation}\label{eq:disp}
+  \int z^{k-2}|w_{j;kq}|\,dp<\infty,
+  \qquad
+  a_{kq}(g)=\int z^{k-2} w_{j;kq}\,dp.
+\end{equation}
+\bi{记 $C_0=\{g:\exists p,\ (g,p)\ \text{可行}\}$，$C=\overline{C_0}^{\,V}$。}
+{Write $C_0=\{g:\exists p,\ (g,p)\ \text{is feasible}\}$ and $C=\overline{C_0}^{\,V}$.}
+\end{definition}
+
+\bi{积分包含全部自旋的和。每个 $g\in C_0$ 必须有同一个 $p$ 同时满足所有这些条件。由于 $w_{j;2,0}=2$、$a_{20}=2g_{1,0}$，总质量为一恰好给出所需归一化。闭包 $C$ 只记录系数的极限，可以容纳向无穷大逃逸的谱质量。}
+{The integrals include the entire spin sum. A point of $C_0$ requires the same $p$ for every one of these conditions. Since $w_{j;2,0}=2$ and $a_{20}=2g_{1,0}$, probability one gives exactly the stated normalization. The closure $C$ only records coefficient limits and allows spectral weight to escape to infinity.}
+
+\subsection{\bi{带标记的优化与两次闭包}{The marked optimization and the two closures}}
+
+\bi{固定实数 $\mu>1$。令 $G_\mu$ 为所有对 $(g,b)\in V\times[0,1]$ 构成的集合，其中 $g$ 有如下形式的可行测度}
+{Fix a real $\mu>1$. Let $G_\mu$ consist of the pairs $(g,b)\in V\times[0,1]$ for which $g$ has a feasible measure of the form}
+\begin{equation}\label{eq:marked}
+  p=b\,\delta_{(2,1)}+\rho,\qquad
+  \rho\ge0,\qquad \rho\bigl(J\times[1,\mu)\bigr)=0 .
+\end{equation}
+\bi{第二阈值约束其余谱的下界，允许在 $\mu$ 处没有态。标记权 $b$ 也允许为零。定义}
+{The second threshold bounds the remaining spectrum from below. No state need occur at $\mu$, and $b$ may vanish. Define}
+\begin{equation}\label{eq:slice}
+  \beta_\mu=\sup_{(g,b)\in G_\mu}b,\qquad
+  K_\mu=\overline{G_\mu}^{\,V\times[0,1]},\qquad
+  E_\mu=\{g:(g,\beta_\mu)\in K_\mu\}.
+\end{equation}
+\bi{因此先在原始可行对上取上确界，再在系数与权重的联合闭包中取最优截面。由于 $I$ 可数，$E_\mu$ 恰为序列 $(g_i,b_i)\in G_\mu$、$b_i\to\beta_\mu$ 所有可能的逐系数极限 $g=\lim_i g_i$ 构成的集合。无须存在取得上确界的原始测度。}
+{Thus the supremum is taken over raw pairs and the optimal slice in the joint closure of coefficients and weight. Since $I$ is countable, $E_\mu$ consists precisely of the coefficientwise limits of $g_i$ along sequences $(g_i,b_i)\in G_\mu$ with $b_i\to\beta_\mu$. A raw maximizing measure need not be available.}
+
+\bi{对每个有限实数 $\lambda\ge1$，将质量平方乘以 $\lambda$。记猜想中的闭凸包为 $\mathcal H$，即}
+{For each finite real $\lambda\ge1$, multiply the squared masses by $\lambda$. With this normalization the proposed hull is}
+\begin{equation}\label{eq:hull}
+\begin{aligned}
+  (S_\lambda g)_{m,n}&=\lambda^{2-(2m+3n)}g_{m,n},\\
+  \mathcal H&=\overline{\operatorname{conv}}^{\,V}
+    \{S_\lambda e:\mu>1,\ 1\le\lambda<\infty,\ e\in E_\mu\}.
+\end{aligned}
+\end{equation}
+\bi{先作有限凸组合，再逐系数取闭包。端点只通过实际极限进入。推前 $y\mapsto\lambda y$ 保持 \eqref{eq:disp} 的绝对可积性，并在 $k$ 阶恰好给出因子 $\lambda^{2-k}$。混合可行对保持可行性，各个 $S_\lambda$ 连续，所以 $\mathcal H\subseteq C$。例如令 $\lambda\to\infty$，任何可行点都趋向只有 $g_{1,0}=1$ 非零的接触项。该点属于 $C$，但 $C_0$ 中每一点都有 $a_{40}=2\int z^2\,dp>0$。}
+{The convex combinations are finite, followed by coefficientwise closure. Endpoints enter only as actual limits. Pushing forward under $y\mapsto\lambda y$ preserves absolute integrability in \eqref{eq:disp} and supplies exactly the factor $\lambda^{2-k}$ in degree $k$. Feasible pairs are stable under mixing and each $S_\lambda$ is continuous, so $\mathcal H\subseteq C$. For example, as $\lambda\to\infty$ any feasible point tends to the contact term with only $g_{1,0}=1$ nonzero. It belongs to $C$, whereas every point of $C_0$ has $a_{40}=2\int z^2\,dp>0$.}
+
+\begin{theorem}[\bi{三质量反例}{Three-mass counterexample}]\label{thm:main}
+\bi{有 $\mathcal H\subsetneq C$。具体而言，一个交叉对称有理函数给出原始可行点 $g_*\in C_0\setminus\mathcal H$。它的任何原始谱表示都恰取质量平方 $1,2,3$，每层都含无穷多个偶自旋。存在一个只用 $2m+3n\le12$ 的坐标 $g_{m,n}$ 的实线性泛函 $\Phi$，使}
+{We have $\mathcal H\subsetneq C$. More precisely, a crossing-symmetric rational function gives a raw feasible point $g_*\in C_0\setminus\mathcal H$. Every raw spectral representation of this point has squared masses exactly $1,2,3$ and infinitely many even spins at each level. There is a real linear functional $\Phi$ involving only the coordinates $g_{m,n}$ with $2m+3n\le12$ such that}
+\begin{equation}\label{eq:strict}
+  \Phi(g_*)<\inf_{g\in\mathcal H}\Phi(g).
+\end{equation}
+\end{theorem}
+
+\bi{原命题 \cite[(CH-M-rem)]{Atlas} 还要求每个有限阈值的最优权为正。文献~\cite[式 (B3)]{Atlas} 已用去除标量的 Dirac--Born--Infeld 谱给出 $1<\mu\le3$ 时的下界 $4/(3\pi^2)$。定理~\ref{thm:positive} 独立证明了覆盖所有有限阈值的定量下界，因而失败的是穷尽等式。以下分离论证的核心只用 $\beta_2>0$，这也是原命题第一款的一个特例。}
+{The formulation \cite[(CH-M-rem)]{Atlas} also asks for positivity of the optimal weight at every finite threshold. The scalar-subtracted Dirac--Born--Infeld spectrum already gives $4/(3\pi^2)$ as a lower bound for $1<\mu\le3$ in \cite[eq.~(B3)]{Atlas}. Theorem~\ref{thm:positive} independently gives a quantitative bound covering every finite threshold. It is the exhaustion equality that fails. The central separation argument uses only $\beta_2>0$, already part of the first clause.}
+
+\bi{证明分两步。先在由前向矩选出的三质量面上，利用交叉对称性检验一个由角矩组成的线性型的符号。再把这个符号约束延伸到面外，直至它能通过两次闭包。反例则把一个负的双留数固定下来，用可任意小的正轻端留数保护高自旋正性。}
+{The proof has two steps. On a three-mass face exposed by forward moments, crossing constrains the sign of a linear combination of angular moments. We then extend the constraint away from the face so that it survives both closures. The counterexample keeps one negative double residue fixed while an arbitrarily small positive coupling to the light level protects positivity at high spin.}

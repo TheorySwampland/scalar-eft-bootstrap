@@ -1,0 +1,183 @@
+\section{\bi{混合矩与三质量面}{Mixed moments and the three-mass face}}\label{sec:face}
+
+\bi{要在系数的逐点极限中保留角分布的信息，我们先为每个原始可行对引入一族非负混合矩。记}{To retain angular information under coefficientwise limits, we associate an array of nonnegative mixed moments with each raw feasible pair. Write}
+\begin{equation*}
+    X=zj(j+1),\qquad V_n=z^n v_{j,n},\qquad
+    M_{d,n}(p)=\int z^d V_n\,dp \qquad (d,n\ge 0).
+\end{equation*}
+\bi{记 $\mathcal{M}$ 为所有这类矩阵 $M(p)$ 在乘积拓扑中的闭包。对 $r\ge 2$ 和 $n\ge 0$，定义线性映射 $\mathcal{D}$ 为}{Let $\mathcal{M}$ be the closure of these arrays $M(p)$ in the product topology. For $r\ge 2$ and $n\ge 0$, define the linear map $\mathcal{D}$ by}
+\begin{equation*}
+    (\mathcal{D}M)(r,n)
+    =M_{r-2,n}+\sum_{a=0}^{n}(-1)^{r+n-a}
+      \binom{r+n-a}{n-a}M_{r-2+n-a,a}.
+\end{equation*}
+\bi{事实上，式~\eqref{eq:disp} 的被积函数为}{Indeed, the integrand in \eqref{eq:disp} is}
+\begin{equation}\label{eq:mixed-kernel}
+    U_{r,n}=z^{r+n-2}w_{j;r+n,n}
+    =z^{r-2}V_n+\sum_{a=0}^{n}(-1)^{r+n-a}
+      \binom{r+n-a}{n-a}z^{r-2+n-a}V_a.
+\end{equation}
+\bi{逐项积分即得 $A=\mathcal{D}M(p)$。下面先证明所需的可积性。各阶矩的一致有界性已由文献~\cite{Atlas} 的估计 (B1) 和 (B2) 给出。我们用相同的交叉关系在非负角矩基底中给出具体的界。}{Termwise integration gives $A=\mathcal{D}M(p)$. We first justify integrability. Estimates (B1) and (B2) of \cite{Atlas} already give uniform moment bounds at every order. We use the same crossing relations to obtain explicit bounds in the basis of nonnegative angular moments.}
+
+\begin{lemma}[\bi{角矩界}{Angular moment bounds}]\label{lem:moment-bounds}
+\bi{对每个 $n\ge 0$，存在与原始可行对无关的有限常数 $q_n$，使得 $\int V_n\,dp\le c_n$ 且 $\int V_n^2\,dp\le q_n$。第一组界可取为}{For each $n\ge 0$ there is a finite constant $q_n$ independent of the raw feasible pair such that $\int V_n\,dp\le c_n$ and $\int V_n^2\,dp\le q_n$. For the first bound we may take}
+\begin{equation}\label{eq:bound}
+\begin{aligned}
+    (c_0,c_1,c_2)&=(1,8,16),\\
+    2c_n&=\sum_{a=0}^{n-1}\binom{n+2-a}{n-a}c_a
+       +c_2+\sum_{a=0}^{2}\binom{n+2-a}{2-a}c_a
+       \qquad(n\ge 3),\\
+    (c_3,c_4,c_5,c_6,c_7)&=(90,274,882,2871,18723/2).
+\end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\bi{有 $V_0=1$，$V_1=X$，$V_2=(X^2-2zX)/4$。四阶只有一个交叉不变量，故 $A(2,2)=3A(4,0)$。由式~\eqref{eq:disp}，差 $\Delta_4=U_{2,2}-3U_{4,0}=X^2/2-4zX$ 绝对可积且积分为零。恒等式}{We have $V_0=1$, $V_1=X$ and $V_2=(X^2-2zX)/4$. The unique crossing invariant of degree four gives $A(2,2)=3A(4,0)$. By \eqref{eq:disp}, the difference $\Delta_4=U_{2,2}-3U_{4,0}=X^2/2-4zX$ is absolutely integrable with integral zero. The identity}
+\begin{equation*}
+    4\Delta_4+64-X^2=(X-8)^2+16(1-z)X\ge 0
+\end{equation*}
+\bi{同时给出 $X^2$ 的可积性和 $\int X^2\,dp\le 64$。由柯西不等式和 $V_2\le X^2/4$ 得到前两阶的界。}{gives both integrability of $X^2$ and the bound $\int X^2\,dp\le 64$. Cauchy--Schwarz and $V_2\le X^2/4$ yield the bounds at orders one and two.}
+
+\bi{设 $n\ge 3$ 且低阶界已知。由交叉对称性和式~\eqref{eq:disp}，$U_{2,n}-U_{n,2}$ 绝对可积且积分为零。在式~\eqref{eq:mixed-kernel} 中，$U_{2,n}$ 的直接项和 $a=n$ 项合为 $2V_n$。其余各项以及 $U_{n,2}$ 仅含乘以 $z$ 的非负整数次幂的低阶角矩。故 $V_n$ 可积。将 $2V_n$ 单独移到一边，积分并对其他各项取绝对值，由 $0<z\le 1$ 得到式~\eqref{eq:bound} 的递推。}{Suppose $n\ge 3$ and the lower orders have been bounded. Crossing and \eqref{eq:disp} give an absolutely integrable difference $U_{2,n}-U_{n,2}$ of integral zero. In \eqref{eq:mixed-kernel} the direct term of $U_{2,n}$ and the term with $a=n$ add up to $2V_n$. All other terms, including those of $U_{n,2}$, involve only lower angular moments multiplied by nonnegative integer powers of $z$. Thus $V_n$ is integrable. Isolating $2V_n$, integrating and bounding the other terms in absolute value gives the recurrence in \eqref{eq:bound} since $0<z\le 1$.}
+
+\bi{阶乘公式给出}{The factorial formula gives}
+\begin{equation*}
+    XV_n=(n+1)^2V_{n+1}+n(n+1)zV_n.
+\end{equation*}
+\bi{该式在 $n=j$ 时仍成立，在 $n>j$ 时两边都为零。对 $k$ 归纳可得每个 $\int X^kV_n\,dp$ 都有一致上界，因为从 $k$ 到 $k+1$ 只需第 $k$ 次幂在角阶 $n+1$ 与 $n$ 的界。又由同一递推，$0\le V_n\le X^n/(n!)^2$，故 $V_n^2\le X^nV_n/(n!)^2$，结论随之成立。}{This identity holds at $n=j$ and both sides vanish for $n>j$. Induction on $k$ gives a uniform bound for each $\int X^kV_n\,dp$, since the step from $k$ to $k+1$ uses only the bounds at power $k$ and angular orders $n+1$ and $n$. The same recurrence implies $0\le V_n\le X^n/(n!)^2$, so $V_n^2\le X^nV_n/(n!)^2$, as required.}
+\end{proof}
+
+\begin{lemma}[\bi{紧性}{Compactness}]\label{lem:compact}
+\bi{集合 $\mathcal{M}$ 与 $C$ 均为紧集。若 $G_\mu$ 非空，则 $E_\mu$ 非空。}{The sets $\mathcal{M}$ and $C$ are compact. If $G_\mu$ is nonempty, then $E_\mu$ is nonempty.}
+\end{lemma}
+
+\begin{proof}
+\bi{由引理~\ref{lem:moment-bounds}，$\mathcal{M}$ 是紧空间 $\prod_{d,n\ge 0}[0,c_n]$ 的闭子集。$\mathcal{D}$ 的每个坐标都是有限线性组合，故连续。于是对所有 $M\in\mathcal{M}$，原始数据的交叉等式给出}{By Lemma~\ref{lem:moment-bounds}, $\mathcal{M}$ is a closed subset of the compact space $\prod_{d,n\ge 0}[0,c_n]$. Each coordinate of $\mathcal{D}$ is a finite linear combination and hence continuous. The crossing identities of the raw data therefore give, for every $M\in\mathcal{M}$,}
+\begin{equation}\label{eq:mixed-symmetry}
+    (\mathcal{D}M)(r,n)=(\mathcal{D}M)(n,r)\qquad(r,n\ge 2).
+\end{equation}
+
+\bi{特别地，$C_0$ 上每个受色散关系约束的 $A(r,n)$ 都有界。固定总次数 $k$，将 $s$ 置为 $1$ 后，指标为 $(m,n)$ 的交叉单项式的最低次项是 $2^m(-1)^n u^n$。不同指标的 $n$ 互异，且 $2m+3n=k\ge 2$ 蕴含 $n\le k-2$。因此从这些单项式的系数到相应的 $A(k-n,n)$ 的映射为可逆三角矩阵，每个 $g_{m,n}$ 都有界。由此 $C$ 也是紧区间乘积的闭子集。}{In particular, each dispersive coefficient $A(r,n)$ is bounded on $C_0$. Fix a total degree $k$ and set $s=1$. The lowest term of the invariant monomial indexed by $(m,n)$ is $2^m(-1)^n u^n$. Distinct indices have distinct $n$, and $2m+3n=k\ge 2$ implies $n\le k-2$. Thus the map from the coefficients of these monomials to the corresponding entries $A(k-n,n)$ has an invertible triangular matrix. Each $g_{m,n}$ is bounded, so $C$ too is a closed subset of a product of compact intervals.}
+
+\bi{把 $A$ 限制到 $r\ge2$、$n\ge0$，则 $A(C)=\mathcal D(\mathcal M)$。事实上，两个紧集都以原始可行对给出的同一组系数为稠密子集。因此在这个范围内，混合矩的闭包恰好覆盖所需的系数极限。}{Restricting $A$ to $r\ge2$, $n\ge0$ gives $A(C)=\mathcal D(\mathcal M)$. The same arrays from raw feasible pairs are dense in both compact sets. Thus the mixed moment closure covers exactly the coefficient limits needed here.}
+
+\bi{最后，$K_\mu$ 是 $C\times[0,1]$ 的闭子集。若 $G_\mu$ 非空，则连续的标记权在 $K_\mu$ 上取得最大值。由 $G_\mu$ 在其中稠密，该最大值等于原始上确界 $\beta_\mu$，从而 $E_\mu$ 非空。这里取得的是联合闭包上的最大值~\cite{Atlas,Record}。}{Finally, $K_\mu$ is closed in $C\times[0,1]$. If $G_\mu$ is nonempty, the continuous marked weight attains its maximum on $K_\mu$. Density of $G_\mu$ identifies this maximum with the raw supremum $\beta_\mu$, so $E_\mu$ is nonempty. This attainment takes place in the joint closure \cite{Atlas,Record}.}
+\end{proof}
+
+\bi{我们用前向系数选出质量平方为 $1,2,3$ 的面。任取偶多项式 $P$，令}{We use forward coefficients to select the face associated with squared masses $1,2,3$. For an even polynomial $P$, put}
+\begin{equation*}
+    \Phi_A(P)=\frac{1}{2}\sum_{d\ge 0}([z^{2d}]P)\,A(2d+2,0).
+\end{equation*}
+\bi{由 $(\mathcal{D}M)(2d+2,0)=2M_{2d,0}$，在原始数据上 $\Phi_A(P)=\int P(z)\,dp$。定义}{Since $(\mathcal{D}M)(2d+2,0)=2M_{2d,0}$, we have $\Phi_A(P)=\int P(z)\,dp$ on raw data. Define}
+\begin{equation}\label{eq:forward}
+\begin{aligned}
+    \psi(z)&=(4z^2-1)(9z^2-1),\\
+    B(A)&=\Phi_A(\psi^2),\qquad
+    G(A)=\Phi_A\bigl((z^2-1)^2\psi^2\bigr).
+\end{aligned}
+\end{equation}
+\bi{对系数向量 $g$，下文直接用 $B(g),G(g)$ 表示在其系数矩阵 $A$ 上取值，其他线性型同理。二者都是连续线性型，在 $C$ 和 $\mathcal{D}(\mathcal{M})$ 上非负。对于原始测度，$G=0$ 等价于质量平方支集包含于 $\{1,2,3\}$。}{For a coefficient vector $g$, we write $B(g),G(g)$ for evaluation on its array $A$, and likewise for other linear functionals. Both are continuous and nonnegative on $C$ and $\mathcal{D}(\mathcal{M})$. For a raw measure, $G=0$ means precisely that its squared masses are supported on $\{1,2,3\}$.}
+
+\bi{为刻画闭包中的相应约束，对 $M\in\mathcal{M}$ 及每个 $n$ 定义多项式上的线性泛函 $\Lambda_n(z^d)=M_{d,n}$。原始数据上 $\Lambda_n(P)=\int P(z)V_n\,dp$，故对每个实多项式 $P$，不等式 $\Lambda_n(P^2)\ge 0$ 在整个 $\mathcal{M}$ 上成立。}{To describe the corresponding constraint in the closure, fix $M\in\mathcal{M}$ and define a linear functional on polynomials by $\Lambda_n(z^d)=M_{d,n}$ for each $n$. On raw data $\Lambda_n(P)=\int P(z)V_n\,dp$, so $\Lambda_n(P^2)\ge 0$ holds throughout $\mathcal{M}$ for every real polynomial $P$.}
+
+\bi{当 $n\ge 3$ 时，$v_{2,n}=0$。因此，若自旋至少为四的谱权都位于 $z\le 2/3$，则其混合矩属于以下集合}{For $n\ge 3$ we have $v_{2,n}=0$. Thus if all spectral weight of spin at least four lies at $z\le 2/3$, the mixed moments belong to the set}
+\begin{equation*}
+    \mathcal{F}=\left\{M\in\mathcal{M}\ \middle|\,
+       M_{d+1,n}\le \frac{2}{3}M_{d,n}
+       \quad\forall\,d\ge 0,\ n\ge 3\right\}.
+\end{equation*}
+\bi{每个不等式都是闭条件，故 $\mathcal{F}$ 是紧集。}{Each inequality defines a closed condition, so $\mathcal{F}$ is compact.}
+
+\begin{lemma}[\bi{三点插值}{Three-point interpolation}]\label{lem:interpolation}
+\bi{设 $M\in\mathcal{M}$ 且 $G(\mathcal{D}M)=0$。则存在唯一的三行非负数 $H_i(n)$，使得}{Let $M\in\mathcal{M}$ satisfy $G(\mathcal{D}M)=0$. There are unique nonnegative rows $H_i(n)$ such that}
+\begin{equation}\label{eq:interpolation}
+    M_{d,n}=\sum_{i=1}^{3} i^{-d}H_i(n)\qquad(d,n\ge 0).
+\end{equation}
+\bi{此外，$B(\mathcal{D}M)=576H_1(0)$，且 $6H_1(0)\le H_1(1)\le H_1(2)$。若 $M\in\mathcal{F}$，则一切 $n\ge 3$ 均有 $H_1(n)=0$。}{Moreover, $B(\mathcal{D}M)=576H_1(0)$ and $6H_1(0)\le H_1(1)\le H_1(2)$. If $M\in\mathcal{F}$, then $H_1(n)=0$ for every $n\ge 3$.}
+\end{lemma}
+
+\begin{proof}
+\bi{令 $\chi(z)=(z-1)(2z-1)(3z-1)$。在 $0\le z\le 1$ 上，$(z^d\chi(z))^2\le (z^2-1)^2\psi(z)^2$，因为后者比 $\chi(z)^2$ 多出的因子为 $((z+1)(2z+1)(3z+1))^2\ge 1$。写}{Set $\chi(z)=(z-1)(2z-1)(3z-1)$. On $0\le z\le 1$ we have $(z^d\chi(z))^2\le (z^2-1)^2\psi(z)^2$, since the latter is $\chi(z)^2$ times $((z+1)(2z+1)(3z+1))^2\ge 1$. Write}
+\begin{equation*}
+    \Delta_{d,n}=\Lambda_n(z^d\chi)
+       =6M_{d+3,n}-11M_{d+2,n}+6M_{d+1,n}-M_{d,n}.
+\end{equation*}
+\bi{先在原始数据上对任意实数 $\tau$ 积分 $(V_n-\tau z^d\chi(z))^2\ge 0$。由引理~\ref{lem:moment-bounds}，所得不等式为}{For raw data, integrate $(V_n-\tau z^d\chi(z))^2\ge 0$ for any real $\tau$. Lemma~\ref{lem:moment-bounds} yields}
+\begin{equation*}
+    2\tau\Delta_{d,n}\le q_n+\tau^2G(\mathcal{D}M).
+\end{equation*}
+\bi{固定 $d,n,\tau$，该式只含有限个坐标，因而传至 $\mathcal{M}$。在 $G=0$ 上，让 $\tau$ 分别趋于正负无穷，得到 $\Delta_{d,n}=0$。这个三阶递推的特征根为 $1,1/2,1/3$，互不相同。于是每列唯一地分解为式~\eqref{eq:interpolation}，其系数由 $d=0,1,2$ 三项确定。}{For fixed $d,n,\tau$ this inequality involves finitely many coordinates and passes to $\mathcal{M}$. On $G=0$, letting $\tau$ tend to either infinity forces $\Delta_{d,n}=0$. The third-order recurrence has distinct roots $1,1/2,1/3$. Hence each column admits the unique decomposition \eqref{eq:interpolation}, determined by the entries with $d=0,1,2$.}
+
+\bi{因此 $\Lambda_n(P)=\sum_{i=1}^{3}P(1/i)H_i(n)$。取三节点上满足 $\ell_i(1/k)=\delta_{ik}$ 的拉格朗日基多项式，得到 $H_i(n)=\Lambda_n(\ell_i^2)\ge 0$。又 $\psi$ 在三个节点上的值依次为 $24,0,0$，故 $B=576H_1(0)$。对原始测度，这三行恰为 $H_i(n)=\int_{\{y=i\}} V_n\,dp$。在闭包中，插值只用混合矩，无需为极限选取代表测度。}{Thus $\Lambda_n(P)=\sum_{i=1}^{3}P(1/i)H_i(n)$. Taking the Lagrange polynomials with $\ell_i(1/k)=\delta_{ik}$ gives $H_i(n)=\Lambda_n(\ell_i^2)\ge 0$. The values of $\psi$ at the three nodes are $24,0,0$, so $B=576H_1(0)$. For a raw measure these rows are exactly $H_i(n)=\int_{\{y=i\}} V_n\,dp$. In the closure the interpolation uses only mixed moments and requires no representing measure for the limit.}
+
+\bi{由于 $j\ge 2$，有 $V_1\ge 6z$ 和 $V_2\ge zV_1$。故 $6M_{d+1,0}\le M_{d,1}$ 及 $M_{d+1,1}\le M_{d,2}$ 在闭包中仍成立。按式~\eqref{eq:interpolation} 令 $d\to\infty$，即得 $6H_1(0)\le H_1(1)\le H_1(2)$。若 $M\in\mathcal{F}$，对其定义不等式取同样的极限，便有 $0\le H_1(n)\le (2/3)H_1(n)$ 对所有 $n\ge 3$ 成立。}{Since $j\ge 2$, we have $V_1\ge 6z$ and $V_2\ge zV_1$. Thus $6M_{d+1,0}\le M_{d,1}$ and $M_{d+1,1}\le M_{d,2}$ persist in the closure. Letting $d\to\infty$ in \eqref{eq:interpolation} yields $6H_1(0)\le H_1(1)\le H_1(2)$. For $M\in\mathcal{F}$, the same limit in its defining inequalities gives $0\le H_1(n)\le (2/3)H_1(n)$ for all $n\ge 3$.}
+\end{proof}
+
+\section{\bi{符号检验}{A sign test}}\label{sec:sign}
+
+\bi{在三质量面上，交叉对称性把不同质量的角矩行联系起来。先消去三个交叉通道分母，再沿两个方向分别取线性组合。这样就能用最重一行的正性约束中间一行。}{On the three-mass face, crossing symmetry relates the angular rows at different masses. We eliminate the three crossed-channel denominators and then take linear combinations along each of the two indices. This allows positivity of the heaviest row to constrain the middle row.}
+
+\bi{令 $E_s$ 和 $E_u$ 分别将 $A(r,n)$ 的第一和第二个下标减一。对 $r,n\ge 5$ 定义}{Let $E_s$ and $E_u$ lower the first and second indices of $A(r,n)$ by one, respectively. For $r,n\ge 5$ define}
+\begin{equation*}
+    F(r,n)=\left[\prod_{a=1}^{3}(a+E_s+E_u)A\right](r,n).
+\end{equation*}
+\bi{对 $n\ge 5$ 取以下组合，定义检验 $W$。}{For $n\ge 5$ take the following combinations to define the test $W$.}
+\begin{equation}\label{eq:test}
+\begin{aligned}
+    T_3(n)&=F(5,n)-3F(6,n)+2F(7,n),\\
+    W(A)&=-32\bigl(T_3(5)-4T_3(6)+3T_3(7)\bigr).
+\end{aligned}
+\end{equation}
+\bi{每次移位只降低一个下标，故 $W$ 只涉及 $2\le r,n\le 7$ 的 $A(r,n)$。它是系数空间上的连续线性型。}{Each shift lowers just one index, so $W$ involves only the entries $A(r,n)$ with $2\le r,n\le 7$. It is a continuous linear functional on coefficient space.}
+
+\begin{lemma}[\bi{中间行的符号检验}{Sign test for the middle row}]\label{lem:sign}
+\bi{设 $A=\mathcal{D}M$，其中 $M\in\mathcal{M}$ 且 $G(A)=0$。对引理~\ref{lem:interpolation} 的三行，有}{Let $A=\mathcal{D}M$ with $M\in\mathcal{M}$ and $G(A)=0$. In terms of the rows of Lemma~\ref{lem:interpolation},}
+\begin{equation}\label{eq:row-test}
+\begin{aligned}
+    W(A)={}&H_2(2)+9H_2(3)+13H_2(4)\\
+           &{}-57H_2(5)-86H_2(6)+120H_2(7).
+\end{aligned}
+\end{equation}
+\bi{若再有 $M\in\mathcal{F}$，则 $W(A)\ge 0$。}{If in addition $M\in\mathcal{F}$, then $W(A)\ge 0$.}
+\end{lemma}
+
+\begin{proof}
+\bi{令 $\widehat{H}_i(u)=\sum_{n\ge 0}H_i(n)u^n$ 为形式幂级数。将式~\eqref{eq:interpolation} 代入 $\mathcal{D}$，得到}{Let $\widehat{H}_i(u)=\sum_{n\ge 0}H_i(n)u^n$ be a formal power series. Substituting \eqref{eq:interpolation} in $\mathcal{D}$ gives}
+\begin{equation*}
+    A(r,n)=\sum_{i=1}^{3}\left(
+        i^{2-r}H_i(n)+[s^r u^n]\frac{i^3\widehat{H}_i(u)}{i+s+u}
+    \right)\qquad(r\ge 2).
+\end{equation*}
+\bi{在第二项上，算子 $i+E_s+E_u$ 对应于乘以 $i+s+u$，所得分子与 $s$ 无关。在第一项上，$E_s$ 等于乘以 $i$。三个算子可交换，故只要 $r,n\ge 5$，就有}{On the second term the operator $i+E_s+E_u$ implements multiplication by $i+s+u$, leaving a numerator independent of $s$. On the first term $E_s$ acts by multiplication by $i$. The three operators commute, so for $r,n\ge 5$ we obtain}
+\begin{equation}\label{eq:filtered}
+    F(r,n)=\sum_{i=1}^{3} i^{2-r}B_i(n)=F(n,r),\qquad
+    B_i(n)=\left[\prod_{a=1}^{3}(a+i+E_u)H_i\right](n).
+\end{equation}
+\bi{这里的对称性由式~\eqref{eq:mixed-symmetry} 给出。所有移位后的下标都至少为二，即使交换两下标，也无须对两条减除行施加色散方程。}{Symmetry follows from \eqref{eq:mixed-symmetry}. Both indices remain at least two after every shift, even upon interchanging them. Thus the calculation uses no dispersion equations in the two subtraction rows.}
+
+\bi{令 $d_i=B_i(5)-3B_i(6)+2B_i(7)$。将式~\eqref{eq:filtered} 分别沿两个指标展开，得到}{Put $d_i=B_i(5)-3B_i(6)+2B_i(7)$. Expanding \eqref{eq:filtered} along the two indices gives}
+\begin{equation}\label{eq:heavy-mode}
+    T_3(n)=\frac{2}{243}B_3(n)
+          =d_1+2^{2-n}d_2+3^{2-n}d_3\qquad(n\ge 5).
+\end{equation}
+\bi{在最后一式中，式~\eqref{eq:test} 的组合消去 $d_1$ 与 $d_3$，而 $2^{-3}-4\cdot 2^{-4}+3\cdot 2^{-5}=-1/32$，故 $W=d_2$。将}{In the last expression, the combination in \eqref{eq:test} eliminates $d_1$ and $d_3$. Since $2^{-3}-4\cdot 2^{-4}+3\cdot 2^{-5}=-1/32$, we obtain $W=d_2$. Substituting}
+\begin{equation*}
+    B_2(n)=60H_2(n)+47H_2(n-1)+12H_2(n-2)+H_2(n-3)
+\end{equation*}
+\bi{代入 $d_2$ 即得式~\eqref{eq:row-test}。}{in $d_2$ gives \eqref{eq:row-test}.}
+
+\bi{现在设 $M\in\mathcal{F}$。已知 $H_1(n)=0$ 对 $n\ge 3$ 成立。为处理尚余的低阶项，取}{Now suppose $M\in\mathcal{F}$. We know that $H_1(n)=0$ for $n\ge 3$. To deal with the remaining low orders, take}
+\begin{equation*}
+    T_1(n)=F(5,n)-5F(6,n)+6F(7,n)=2B_1(n).
+\end{equation*}
+\bi{于是 $T_1(6)=T_1(7)=T_1(8)=0$。另一方面，交换两下标后，式~\eqref{eq:filtered} 表明 $T_1(n)$ 是 $1,2^{2-n},3^{2-n}$ 的线性组合。由这三个数列的共同递推，}{Thus $T_1(6)=T_1(7)=T_1(8)=0$. On interchanging the indices, \eqref{eq:filtered} shows that $T_1(n)$ is a linear combination of $1,2^{2-n},3^{2-n}$. Their common recurrence gives}
+\begin{equation*}
+    2H_1(2)=2B_1(5)=T_1(5)=6T_1(8)-11T_1(7)+6T_1(6)=0.
+\end{equation*}
+\bi{由 $0\le 6H_1(0)\le H_1(1)\le H_1(2)$，最低质量的整行都消失，特别是 $d_1=0$。最重一行非负，因而 $B_3(n)\ge 0$。式~\eqref{eq:heavy-mode} 给出}{Since $0\le 6H_1(0)\le H_1(1)\le H_1(2)$, the entire lightest row vanishes and in particular $d_1=0$. Nonnegativity of the heaviest row implies $B_3(n)\ge 0$. By \eqref{eq:heavy-mode},}
+\begin{equation*}
+    0\le 2^{n-2}T_3(n)=W(A)+(2/3)^{n-2}d_3\qquad(n\ge 5).
+\end{equation*}
+\bi{检验只含有限个系数，但上式在任意高阶都成立。令 $n\to\infty$ 即得 $W(A)\ge 0$。}{The test uses finitely many coefficients, but this inequality holds at arbitrarily high orders. Letting $n\to\infty$ proves $W(A)\ge 0$.}
+\end{proof}
