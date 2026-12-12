@@ -2,21 +2,21 @@
 
 ## Fixed question · 固定问题
 
-The paper addresses [problem 102][entry], specifically (CH-M-rem), with (F1)–(F7) of the [formulation record][record]. The [amplitude proposal][begl] motivated these definitions. The moment problem allows even spins $j\ge2$ at any squared mass $y\ge1$, with no bound on the number of spins at one mass. It requires a common Borel probability measure and absolute integrability of all prescribed signed kernels. It uses every invariant at a given degree. The threshold $\mu$ is a lower bound on the remainder.
+The target is (CH-M-rem) in problem 102 of the Theoretical Physics Research Atlas, *Scalar EFT moment-hull exhaustion*, with definitions (F1)–(F7) from the formulation record of 22 October 2026. The [amplitude proposal][begl] motivated these definitions. The moment problem allows even spins $j\ge2$ at any squared mass $y\ge1$, with no bound on the number of spins at one mass. It requires a common Borel probability measure and absolute integrability of all prescribed signed kernels. It uses every invariant at a given degree. The threshold $\mu$ is a lower bound on the remainder.
 
-以下版本按实际内容核对。公开题卡与定义记录从 `c239c9dc470205da00724fa3d3b5600855714993` 到 `a722fedb9ed234a86b93970e30ffcc32a6a0c9f5` 的对应 Git 文件对象相同。后者为 2026-12-12 查阅时的公开版本。
+以下版本按实际内容核对。题卡与定义记录从 `c239c9dc470205da00724fa3d3b5600855714993` 到 `a722fedb9ed234a86b93970e30ffcc32a6a0c9f5` 的对应 Git 文件对象相同。两项均为未公开的资料。正文第 1 节给出完整定义，物理背景可参阅 [Berman 等的原论文][begl]。
 
 | Object · 对象 | Immutable identifier · 固定标识 |
 | --- | --- |
-| [Atlas entry][entry] | `fa0373df4f10b24eaa2d59ace11f7de0bca62ac4` (blob) |
-| [Formulation record][record] | `890b3369432dd7b4cb6c7575243a9efdb77f34b1` (blob) |
+| Atlas problem 102 | `fa0373df4f10b24eaa2d59ace11f7de0bca62ac4` (blob) |
+| Formulation record (F1)–(F7) | `890b3369432dd7b4cb6c7575243a9efdb77f34b1` (blob) |
 | [Formal statement](lean/output/ResearchAtlas/Atlas0102ScalarEftMomentConvexHull/Definition.lean) and [negative reference](lean/input/comparator/lean/ResearchAtlas/Atlas0102ScalarEftMomentConvexHull/Refutation/Challenge.lean) | `72201c4d1bb22ac9b06ba920b9ca0e5daf6e3c9b` (statement snapshot) |
 | Earlier two-mass manuscript, 1 November 2026, equations (1)–(7) | `79d253f57801382f00cafb432f64fbcdd1f82468` (unpublished revision) |
 | Three-mass proof, initial combined type and axiom record | `d4b88d5e18fff4218c86fd714b3321246e7b2e77` (proof revision) |
 | Independent weight construction and second scalar term | `6006d55e45d28342c9333787d0daa0af9ddfab9b` and `410b61d50130005b930aa15056cd15d78a9d2a8a` (source revisions) |
 | Accepted refutation and final independently audited supplement | `85018c89ee7e7901812c7023ab605da4616a66f4` and `dfbbdc6986c2abdbcf423a55c85132bacded8a5c` |
 
-The two official text files agree across the two public revisions. At statement repository revision `7ef5dba19eafb45ca622c236980032d7e76ab6a7`, the registry records verification of the negative statement. Comparing this revision with the fixed input `72201c4` showed a change to the status record only for this problem. The source question, definitions, negative target, toolchain and dependency pins are unchanged. The earlier two-mass proposal in the descriptive record is not a restriction on the mathematical statement. The [source ledger](lean/source.tsv) and [proof map](mapping.md) describe the version used for review.
+The two official text files agree across the two supplied revisions. At statement repository revision `7ef5dba19eafb45ca622c236980032d7e76ab6a7`, the registry records verification of the negative statement. Comparing this revision with the fixed input `72201c4` showed a change to the status record only for this problem. The source question, definitions, negative target, toolchain and dependency pins are unchanged. The earlier two-mass proposal in the descriptive record is not a restriction on the mathematical statement. The [source ledger](lean/source.tsv) and [proof map](mapping.md) describe the version used for review.
 
 题卡的基线已经包括低阶矩界、任意固定阶的一致界、逐系数紧性、极限最优点的存在以及 $1<\mu\le3$ 时 $\beta_\mu\ge4/(3\pi^2)$。这些内容用于确定初始问题。本文保留全部极限最优点。没有另选单条最优曲线，也没有用某个有限投影的最优值替代原始上确界。
 
@@ -45,7 +45,7 @@ The two official text files agree across the two public revisions. At statement 
 
 ## Public record · 公开检索
 
-The following checks were made on 12 December 2026 UTC. For the GitHub sources, the named revisions were checked against the public default branch tips. The search covered the exact statement name, problem title, scalarless amplitudes, extremal amplitudes, moment hulls, twice-subtracted relations, positivity and the arXiv identifiers of the main references.
+The following checks were made on 12 December 2026 UTC. For the four public mathematics repositories listed below, the named revisions were checked against their default branch tips. The search covered the exact statement name, problem title, scalarless amplitudes, extremal amplitudes, moment hulls, twice-subtracted relations, positivity and the arXiv identifiers of the main references.
 
 * [OpenAI mathematics catalogue][oa] at `231fff3d84657fd4e36282e32c099d048bbe6b68` and [Anthropic formal mathematics][ant] at `6bb031d7ecd6f25331359cd20e5d4333f389da9b`. The available catalogue and project descriptions and targeted repository searches yielded no matching theorem.
 * [Google DeepMind Formal Papers][gdm] at `6fbdced1be1cb1154052f19f5ca64052e32dc819` and [AlphaProof Nexus][apn] at `0647711a71183c1ea492ad60860776617ce1ea88`. The [open catalogue][cat] had 24,807 records, with [manifest][manifest] built at `2026-12-11T23:24:31Z`. Its SHA-256 was `9f8288bb507473d32736367b105bdf1bc7916148b3a0947ced42a9aaeee74cec`. No entry used any of the thirteen arXiv identifiers in the table. [PaperLib][leg] includes relevant Legendre identities. The attached proofs use the credited [Tau Ceti][tau] modules.
@@ -53,8 +53,6 @@ The following checks were made on 12 December 2026 UTC. For the GitHub sources, 
 
 上述检索没有定位到与本题量词和闭包等价的外部完整解答。目录更新、异名结果和未收录材料都可能改变这一判断。本文不主张优先权，机构检索也不构成数学证明的前提。
 
-[entry]: https://github.com/chimingchang/theoretical-physics-research-atlas/blob/a722fedb9ed234a86b93970e30ffcc32a6a0c9f5/research/problems/102-scalar-eft-moment-convex-hull.md
-[record]: https://github.com/chimingchang/theoretical-physics-research-atlas/blob/a722fedb9ed234a86b93970e30ffcc32a6a0c9f5/research/records/scalar-eft-convex-hull-refinement-2026-10-22.md
 [begl]: https://arxiv.org/html/2412.13368v1
 [journal]: https://doi.org/10.1007/JHEP05(2026)149
 [chvd]: https://arxiv.org/pdf/2011.02957v2

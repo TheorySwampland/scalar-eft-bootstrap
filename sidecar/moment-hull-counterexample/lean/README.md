@@ -21,9 +21,9 @@ The [original comparison report](audit/comparator.json) records acceptance of th
 
 原报告的验收目标只有合取命题的否证。补充入口、论文的显式参数、十二阶分离和任意原始表示的性质均不在该目标内。原验收使用增量构建结果与单独导出的解答，只使用默认内核，未启用沙箱。
 
-The [source ledger](source.tsv) gives SHA-256 digests before and after packaging. The archived solution and supplement manifests refer to the first column of digests. The read-only check matches these to the second column, allowing the single documented change below. The only changed source line is a documentation link in [Definition][def]. It points to the canonical public Atlas repository at the original revision. The post-comment text, all imports, every definition, theorem and proof, the comparison fixture, configuration and lockfile are unchanged. The compiler records refer to the original source bytes. No new verification run was performed on the copy.
+The [source ledger](source.tsv) gives SHA-256 digests before and after packaging. The archived solution and supplement manifests refer to the first column of digests. The read-only check matches these to the second column, allowing the single documented change below. The only changed source line is a documentation link in [Definition][def]. That link has been replaced by the number of the same Atlas problem and the revision identifier. The full mathematical definitions are included. The post-comment text, all imports, every definition, theorem and proof, the comparison fixture, configuration and lockfile are unchanged. The compiler records refer to the original source bytes. No new verification run was performed on the copy.
 
-匿名版只将 [Definition][def] 文件头的一条文档链接改为同一版本的公开规范网址。前后摘要分列，题面声明、证明和依赖版本不变。留存记录针对原始字节。稿件整理时没有重新运行 Lean。
+匿名版只将 [Definition][def] 文件头的一条文档链接换为题号和原版本的文字引注。前后摘要分列，题面声明、证明和依赖版本不变。留存记录针对原始字节。稿件整理时没有重新运行 Lean。
 
 ## Reproduction · 独立重现
 

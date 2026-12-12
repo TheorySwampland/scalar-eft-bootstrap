@@ -98,7 +98,7 @@ The [combined record](lean/audit/combined.txt) at `d4b88d5e18fff4218c86fd714b332
 
 The [Comparator report](lean/audit/comparator.json) at `85018c89ee7e7901812c7023ab605da4616a66f4` recorded **accepted** on 12 December 2026 at 04:29:59 UTC. The run used a separately [exported solution](lean/audit/export.json) from the trusted incremental build and no sandbox on macOS. The report records successful challenge build and export, statement comparison, axiom check and the default Lean kernel check. Its own solution build and export are marked skipped. The [source manifest](lean/audit/solution.sha256) contains 53 modules and five verification inputs. The supplementary branch was outside this target.
 
-Comparator 对锁定的合取命题否证给出 **accepted**，只运行默认内核。此次核验使用受信增量构建的独立导出，未启用沙箱。补充入口的 [55 项传递公理检查](lean/audit/SupplementAudit.txt)与主否证分开。匿名副本的说明链接替换及可复现范围见 [Lean 说明](lean/README.md)。
+Comparator 对锁定的合取命题否证给出 **accepted**，只运行默认内核。此次核验使用受信增量构建的独立导出，未启用沙箱。补充入口的 [55 项传递公理检查](lean/audit/SupplementAudit.txt)与主否证分开。匿名副本的文档引注调整及可复现范围见 [Lean 说明](lean/README.md)。
 
 The final source and audit snapshot is `dfbbdc6986c2abdbcf423a55c85132bacded8a5c`. The [supplement](lean/output/Supplement.lean) compiled at 04:36:40 UTC. Its [separate audit](lean/audit/SupplementAudit.txt) at 04:37:06 UTC records 55 transitive axiom checks, including the quantitative weight bounds, the unconditional counterexample, and strict inclusion. The two audits cover 100 distinct declarations. Each reported dependency list contains only the same three standard axioms. The [supplement manifest](lean/audit/supplement.sha256) covers the 76-module import closure and six auxiliary inputs. No comparison result is claimed for the supplement.
 

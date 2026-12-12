@@ -56,7 +56,7 @@ def proof_sources():
         if row["reference_sha256"] != row["review_sha256"]:
             require(name.endswith("/Definition.lean")
                     and row["reference_sha256"] == "f5a51a60035b200a59b70624403d868db3377b95215371cbbd618de34f94ce37"
-                    and row["review_sha256"] == "230554c5df75984bd0a613b8a2101686336e8647e856b4870ff7ebefe85b7095",
+                    and row["review_sha256"] == "d72d8cae032cdfc7a9fe635b61d3af4d2c9442bcd60c0e7190fc93f598efc68f",
                     f"Unrecorded difference {name}")
     files = {p.relative_to(LEAN).as_posix() for p in LEAN.rglob("*.lean")
              if ".lake" not in p.parts and ".cache" not in p.parts}
@@ -196,6 +196,9 @@ def pdf_checks(rebuilt):
         urls = {line.split()[-1] for line in run("pdfinfo", "-url", path).splitlines()[1:] if line.strip()}
         require(urls and all(urlparse(u).scheme == "https" and urlparse(u).hostname in
                              {"doi.org", "arxiv.org", "github.com"} for u in urls), f"URLs {stem}")
+        require(all(urlparse(u).hostname != "github.com"
+                    or urlparse(u).path.startswith("/TauCetiProject/TauCeti/tree/") for u in urls),
+                f"Unexpected repository link in {stem}")
         require(not re.search(r"/(?:Users|home|private/var|var/folders)/|file://|mailto:|\S+@\S+\.",
                               text + metadata + "\n".join(urls)), f"Identity or file URI {stem}")
         links[stem] = urls

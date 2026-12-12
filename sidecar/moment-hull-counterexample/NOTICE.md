@@ -12,7 +12,7 @@ This is an anonymous copy for private review. No new distribution licence is gra
 
 ## Statement and text · 题面与正文
 
-The [definition][def] and [negative reference][ref] come from the fixed statement revision `72201c4d1bb22ac9b06ba920b9ca0e5daf6e3c9b` supplied for review. Only a documentation URL in the definition was normalized, as detailed in the [source note](lean/README.md). The [public question][atlas] and [formulation record][record] are cited separately. The article restates the mathematical hypotheses in full. Original journal PDFs, third-party article sources and unpublished manuscripts are not distributed here.
+The [definition][def] and [negative reference][ref] come from the fixed statement revision `72201c4d1bb22ac9b06ba920b9ca0e5daf6e3c9b` supplied for review. One documentation link in the definition was replaced by a plain revision citation, as detailed in the [source note](lean/README.md). The nonpublic Atlas question and formulation record are cited by title, number and revision. The [published amplitude proposal](https://doi.org/10.1007/JHEP05(2026)149) supplies the physical context. The article restates the mathematical hypotheses in full. Original journal PDFs, third-party article sources and unpublished manuscripts are not distributed here.
 
 The TeX sources use TeX Live packages. They load `yurie-thm` when installed and otherwise use the included `amsthm` declarations. No local style file is redistributed. The PDFs embed subsets of the STIX Two, Libertinus Sans, Inconsolata and Fandol fonts supplied by TeX Live. Font files and the TeX installation are not included as source dependencies.
 
@@ -22,7 +22,5 @@ The TeX sources use TeX Live packages. They load `yurie-thm` when installed and 
 [dlmf]: https://github.com/bjbraams/lean-DLMF
 [mathlib]: https://github.com/leanprover-community/mathlib4/tree/31ce06eaadf4a200c0e1407c5f10953cf606b8f8
 [lean]: https://github.com/leanprover/lean4/blob/0b77e12952ad39077d80d8bd6b66d601f225c321/LICENSE
-[atlas]: https://github.com/chimingchang/theoretical-physics-research-atlas/blob/a722fedb9ed234a86b93970e30ffcc32a6a0c9f5/research/problems/102-scalar-eft-moment-convex-hull.md
-[record]: https://github.com/chimingchang/theoretical-physics-research-atlas/blob/a722fedb9ed234a86b93970e30ffcc32a6a0c9f5/research/records/scalar-eft-convex-hull-refinement-2026-10-22.md
 [def]: lean/output/ResearchAtlas/Atlas0102ScalarEftMomentConvexHull/Definition.lean
 [ref]: lean/input/comparator/lean/ResearchAtlas/Atlas0102ScalarEftMomentConvexHull/Refutation/Challenge.lean

@@ -11,7 +11,7 @@
 
 ## Result · 结论
 
-Theorem 1.2 gives a raw feasible vector outside the closed convex hull of all rescaled limiting maximizers in the [specified moment problem][atlas]. Its squared masses are $1,2,3$. Equations (19)–(26) give the example and the first separating bound. Equations (27)–(29) reduce the required coefficient degree to twelve. The sign proof uses all orders. Theorem 6.1 independently gives $\beta_\mu>(\mu+2)/(4\mu+2)>1/4$ for every finite $\mu>1$. A common marked pair gives $\beta_\mu\ge360/719$ for $1<\mu\le2$.
+Theorem 1.2 gives a raw feasible vector outside the closed convex hull of all rescaled limiting maximizers in the [specified moment problem](tex/problem.tex) motivated by [Berman et al.](https://arxiv.org/abs/2412.13368v1). Its squared masses are $1,2,3$. Equations (19)–(26) give the example and the first separating bound. Equations (27)–(29) reduce the required coefficient degree to twelve. The sign proof uses all orders. Theorem 6.1 independently gives $\beta_\mu>(\mu+2)/(4\mu+2)>1/4$ for every finite $\mu>1$. A common marked pair gives $\beta_\mu\ge360/719$ for $1<\mu\le2$.
 
 定理 1.2 的反例用同一个概率测度满足每一阶的绝对可积性和矩方程。即使取遍所有阈值、全部极限最优点与所有有限向上缩放，再作有限凸组合和逐系数闭包，仍无法得到该反例。反例中的参数已明确给出。面外分离所需的一个系数由紧性选取。任何原始谱表示在三个质量上均须有无限多个自旋。结论仅涉及四维二次减除的形式矩问题，未把它与特定解析振幅类等同。
 
@@ -47,5 +47,3 @@ uv run --no-project python -B script/check.py --rebuilt
 单份编译可用 `sh script/build.sh paper-zh`，也可选 `paper-en`、`significance-zh` 或 `significance-en`。默认使用 `latexmk -xelatex`。若现有 `latexmk` 配置已按文件头选择引擎、切换至源文件目录并将产物写入 `.aux`，可设置 `TEX_NATIVE=1`。有共享排版锁的 macOS 环境可将 `TEX_LOCK` 设为该锁文件路径。脚本对每份文档分别执行一次带锁命令。
 
 The review build used TeX Live 2025 and a fixed source date. Other installations may change pagination and file digests. The `--rebuilt` option checks the new build logs, PDF copies, citations and bilingual numbering without requiring the archived file hashes. The `--typeset` option also requires those hashes. Intermediate logs and SyncTeX files are local only.
-
-[atlas]: https://github.com/chimingchang/theoretical-physics-research-atlas/blob/a722fedb9ed234a86b93970e30ffcc32a6a0c9f5/research/problems/102-scalar-eft-moment-convex-hull.md
