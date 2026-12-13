@@ -19,11 +19,7 @@ for stem in "$@"; do
         if [ "${TEX_NATIVE:-0}" != 1 ]; then
             set -- -xelatex "$@"
         fi
-        if [ -n "${TEX_LOCK:-}" ]; then
-            /usr/bin/lockf -k "$TEX_LOCK" /usr/bin/nice -n 12 latexmk "$@"
-        else
-            latexmk "$@"
-        fi
+        latexmk "$@"
     )
     test -s "tex/.aux/$stem.pdf"
     cp "tex/.aux/$stem.pdf" "output/pdf/$stem.pdf"

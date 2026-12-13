@@ -44,6 +44,6 @@ sh script/build.sh
 uv run --no-project python -B script/check.py --rebuilt
 ```
 
-单份编译可用 `sh script/build.sh paper-zh`，也可选 `paper-en`、`significance-zh` 或 `significance-en`。默认使用 `latexmk -xelatex`。若现有 `latexmk` 配置已按文件头选择引擎、切换至源文件目录并将产物写入 `.aux`，可设置 `TEX_NATIVE=1`。有共享排版锁的 macOS 环境可将 `TEX_LOCK` 设为该锁文件路径。脚本对每份文档分别执行一次带锁命令。
+单份编译可用 `sh script/build.sh paper-zh`，也可选 `paper-en`、`significance-zh` 或 `significance-en`。默认使用 `latexmk -xelatex`。若现有 `latexmk` 配置已按文件头选择引擎、切换至源文件目录并将产物写入 `.aux`，可设置 `TEX_NATIVE=1`。
 
 The review build used TeX Live 2025 and a fixed source date. Other installations may change pagination and file digests. The `--rebuilt` option checks the new build logs, PDF copies, citations and bilingual numbering without requiring the archived file hashes. The `--typeset` option also requires those hashes. Intermediate logs and SyncTeX files are local only.
