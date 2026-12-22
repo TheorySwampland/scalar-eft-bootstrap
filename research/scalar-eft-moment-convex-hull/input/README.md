@@ -2,8 +2,8 @@
 
 | 输入 | 来源 | 权威性 |
 | --- | --- | --- |
-| [Physics Atlas #102](102-scalar-eft-moment-convex-hull.md) | [theoretical-physics-research-atlas](https://github.com/yuriever/theoretical-physics-research-atlas/blob/c239c9dc470205da00724fa3d3b5600855714993/research/problems/102-scalar-eft-moment-convex-hull.md)，提交 `c239c9d` | 本次研究目标的依据 |
-| [Exact formulation record](scalar-eft-convex-hull-refinement-2026-10-22.md) | [theoretical-physics-research-atlas](https://github.com/yuriever/theoretical-physics-research-atlas/blob/c239c9dc470205da00724fa3d3b5600855714993/research/records/scalar-eft-convex-hull-refinement-2026-10-22.md)，提交 `c239c9d` | 题面所用定义 (F1)–(F7) 的出处，与题面同等权威 |
+| [Physics Atlas #102](102-scalar-eft-moment-convex-hull.md) | [theoretical-physics--problem-atlas--chimingchang](https://github.com/CAMELLYA8000/theoretical-physics--problem-atlas--chimingchang/blob/c239c9dc470205da00724fa3d3b5600855714993/research/problems/102-scalar-eft-moment-convex-hull.md)，提交 `c239c9d` | 本次研究目标的依据 |
+| [Exact formulation record](scalar-eft-convex-hull-refinement-2026-10-22.md) | [theoretical-physics--problem-atlas--chimingchang](https://github.com/CAMELLYA8000/theoretical-physics--problem-atlas--chimingchang/blob/c239c9dc470205da00724fa3d3b5600855714993/research/records/scalar-eft-convex-hull-refinement-2026-10-22.md)，提交 `c239c9d` | 题面所用定义 (F1)–(F7) 的出处，与题面同等权威 |
 | [*Bootstrapping Extremal Scalar Amplitudes With and Without Supersymmetry*](arxiv-2412.13368v1/README.md) | [arXiv:2412.13368v1](https://arxiv.org/abs/2412.13368v1) | 参考；题面定义所依据的来源与振幅凸包猜想 |
 | [*Extremal Effective Field Theories*](arxiv-2011.02957v2/README.md) | [arXiv:2011.02957v2](https://arxiv.org/abs/2011.02957v2) | 参考；有界系数方案 |
 | [*Analytic bootstrap bounds on masses and spins in gravitational and non-gravitational scalar theories*](arxiv-2412.17902v2/README.md) | [arXiv:2412.17902v2](https://arxiv.org/abs/2412.17902v2) | 参考；离散质量下的序列谱约束 |
