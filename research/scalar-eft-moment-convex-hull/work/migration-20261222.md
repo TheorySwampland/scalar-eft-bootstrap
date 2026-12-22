@@ -7,3 +7,5 @@ On 2026-12-22 the reference copies under `yuriever` were rebuilt as private repo
 Commit hashes and the paths inside the repositories are unchanged. Read the old addresses as follows:
 
 * `https://github.com/yuriever/theoretical-physics-research-atlas` as `https://github.com/CAMELLYA8000/theoretical-physics--problem-atlas--chimingchang`
+
+Links in the pinned files to removed copies of papers, such as `input/<paper>/….tex`, no longer open. The `README.md` in that paper's directory names the source and the commit that still holds the copy.
